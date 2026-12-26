@@ -27,12 +27,29 @@ const WEATHER_MOODS = [
   { id: 'cold', label: 'Cold', icon: Snowflake },
 ];
 
+const PROJECT_FILTERS = [
+  { id: 'all', label: 'All Projects' },
+  { id: 'completed', label: 'Completed' },
+  { id: 'development', label: 'In Development' },
+];
+
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
+  const [activeFilter, setActiveFilter] = useState('all');
   const [mood, setMood] = useState('rainy');
 
-  const featuredProject = PROJECTS.find((p) => p.featured);
-  const standardProjects = PROJECTS.filter((p) => !p.featured);
+  const filteredProjects =
+    activeFilter === 'all'
+      ? PROJECTS
+      : PROJECTS.filter((project) => project.statusTone === activeFilter);
+
+  const featuredProject = filteredProjects.find((p) => p.featured);
+  const standardProjects = filteredProjects.filter((p) => !p.featured);
+
+  const getFilterCount = (filterId) =>
+    filterId === 'all'
+      ? PROJECTS.length
+      : PROJECTS.filter((project) => project.statusTone === filterId).length;
 
   return (
     <section id="projects" className="section">
@@ -43,6 +60,29 @@ export default function Projects() {
           accent="Projects"
           subtitle="Academic foundations in C++ alongside my flagship concept project under active development."
         />
+
+        <div className="filter-bar" role="group" aria-label="Filter projects by status">
+          {PROJECT_FILTERS.map((filter) => {
+            const isActive = activeFilter === filter.id;
+            return (
+              <button
+                key={filter.id}
+                type="button"
+                className={`filter-tab ${isActive ? 'filter-tab--active' : ''}`}
+                aria-pressed={isActive}
+                onClick={() => setActiveFilter(filter.id)}
+              >
+                <span>{filter.label}</span>
+                <span className="filter-count">{getFilterCount(filter.id)}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <p className="projects-filter-summary" aria-live="polite">
+          Showing {filteredProjects.length}{' '}
+          {filteredProjects.length === 1 ? 'project' : 'projects'}
+        </p>
 
         <div className="projects-stack">
           {featuredProject && (
@@ -187,16 +227,18 @@ export default function Projects() {
             </motion.article>
           )}
 
-          <div className="projects-grid">
-            {standardProjects.map((project, index) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                index={index}
-                onInspect={setSelectedProject}
-              />
-            ))}
-          </div>
+          {standardProjects.length > 0 && (
+            <div className="projects-grid">
+              {standardProjects.map((project, index) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  index={index}
+                  onInspect={setSelectedProject}
+                />
+              ))}
+            </div>
+          )}
         </div>
 
         <p className="projects-footer-note">
