@@ -228,6 +228,12 @@
   padding: 0.35rem 0.82rem;
 }
 
+@media (max-width: 640px) {
+  .education-snapshot {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 560px) {
   .education-timeline {
     padding-left: 1.85rem;
@@ -241,5 +247,14 @@
     left: -1.85rem;
     width: 16px;
     height: 16px;
+  }
+
+  .education-heading-wrap {
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .education-badge-group {
+    width: 100%;
   }
 }
