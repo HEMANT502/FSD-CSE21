@@ -2,10 +2,29 @@
    Technical Skills Section
    ========================================================================== */
 
+.skills-summary {
+  text-align: center;
+  font-family: var(--font-tech);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: -1.1rem auto 1.6rem;
+}
+
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1.35rem;
+}
+
+.skills-grid--filtered {
+  grid-template-columns: minmax(0, 680px);
+  justify-content: center;
+}
+
+.skills-grid--filtered .skill-category-card,
+.skills-grid--filtered .skill-category-card:nth-child(4),
+.skills-grid--filtered .skill-category-card:nth-child(5) {
+  grid-column: span 1;
 }
 
 .skill-category-card {
@@ -74,12 +93,41 @@
   color: #a5b4fc;
 }
 
+.skill-cat-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.skill-cat-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.25rem;
+}
+
 .skill-cat-title {
   font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 700;
   line-height: 1.25;
-  margin-bottom: 0.25rem;
+}
+
+.skill-cat-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.65rem;
+  height: 1.45rem;
+  padding: 0 0.45rem;
+  border-radius: var(--radius-full);
+  background: rgba(139, 92, 246, 0.14);
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  font-family: var(--font-tech);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #ddd6fe;
+  flex-shrink: 0;
 }
 
 .skill-cat-desc {
@@ -93,6 +141,7 @@
   flex-wrap: wrap;
   gap: 0.65rem;
   margin-top: auto;
+  list-style: none;
 }
 
 .skill-chip {
