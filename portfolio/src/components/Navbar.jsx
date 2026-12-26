@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Download, Menu, X, ChevronRight, Loader2 } from 'lucide-react';
+import ScrollProgress from './ScrollProgress';
 import { NAV_LINKS, PERSONAL_INFO } from '../data/portfolioData';
+import { EASE_OUT_EXPO, SPRING_SNAPPY } from '../utils/motion';
+import { scrollToSection } from '../utils/scroll';
 import '../styles/navbar.css';
 
 export default function Navbar({ activeSection, onResumeClick, checkingResume }) {
@@ -31,15 +34,12 @@ export default function Navbar({ activeSection, onResumeClick, checkingResume })
   const handleNavClick = (event, id) => {
     event.preventDefault();
     setMobileOpen(false);
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      window.history.replaceState(null, '', `#${id}`);
-    }
+    scrollToSection(id, { updateHash: true });
   };
 
   return (
     <>
+      <ScrollProgress />
       <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
         <div className="container navbar-inner">
           <a
@@ -60,14 +60,14 @@ export default function Navbar({ activeSection, onResumeClick, checkingResume })
                   key={link.id}
                   href={`#${link.id}`}
                   className={`navbar-link ${isActive ? 'navbar-link--active' : ''}`}
-                  aria-current={isActive ? 'page' : undefined}
+                  aria-current={isActive ? 'location' : undefined}
                   onClick={(e) => handleNavClick(e, link.id)}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="nav-active-pill"
                       className="navbar-active-pill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      transition={SPRING_SNAPPY}
                     />
                   )}
                   {link.label}
@@ -123,7 +123,7 @@ export default function Navbar({ activeSection, onResumeClick, checkingResume })
               initial={{ opacity: 0, y: -16, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
             >
               {NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.id;
@@ -134,7 +134,7 @@ export default function Navbar({ activeSection, onResumeClick, checkingResume })
                     className={`mobile-menu-link ${
                       isActive ? 'mobile-menu-link--active' : ''
                     }`}
-                    aria-current={isActive ? 'page' : undefined}
+                    aria-current={isActive ? 'location' : undefined}
                     onClick={(e) => handleNavClick(e, link.id)}
                   >
                     <span>{link.label}</span>
