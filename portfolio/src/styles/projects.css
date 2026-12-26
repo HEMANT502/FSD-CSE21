@@ -2,6 +2,14 @@
    Projects Section (Featured Tansen Showcase + Project Grid)
    ========================================================================== */
 
+.projects-filter-summary {
+  text-align: center;
+  font-family: var(--font-tech);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin: -1.1rem auto 1.6rem;
+}
+
 .projects-stack {
   display: flex;
   flex-direction: column;
@@ -294,6 +302,7 @@
   color: #d4d4d8;
   font-size: 0.96rem;
   line-height: 1.72;
+  margin-top: 0.65rem;
 }
 
 .feature-split-box {
@@ -418,6 +427,16 @@
   gap: 0.9rem;
 }
 
+.project-category {
+  font-family: var(--font-tech);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #93c5fd;
+  margin-bottom: 0.3rem;
+}
+
 .project-title {
   font-family: var(--font-display);
   font-size: 1.32rem;
@@ -429,6 +448,7 @@
   font-size: 0.93rem;
   color: var(--text-secondary);
   line-height: 1.68;
+  margin-top: 0.55rem;
 }
 
 .tech-group-label {
