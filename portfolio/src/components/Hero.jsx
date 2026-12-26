@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowDown,
@@ -14,54 +13,17 @@ import {
   Terminal,
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import { useTypingEffect } from '../hooks/useTypingEffect';
+import { EASE_OUT_EXPO } from '../utils/motion';
+import { scrollToSection } from '../utils/scroll';
 import '../styles/hero.css';
-
-function useTypingEffect(words, typeSpeed = 80, deleteSpeed = 45, pauseMs = 1700) {
-  const [wordIndex, setWordIndex] = useState(0);
-  const [displayed, setDisplayed] = useState('');
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      setDisplayed(words[0] || '');
-      return undefined;
-    }
-
-    const currentWord = words[wordIndex % words.length];
-    let timeoutId;
-
-    if (!isDeleting && displayed === currentWord) {
-      timeoutId = window.setTimeout(() => setIsDeleting(true), pauseMs);
-    } else if (isDeleting && displayed === '') {
-      setIsDeleting(false);
-      setWordIndex((prev) => (prev + 1) % words.length);
-    } else {
-      timeoutId = window.setTimeout(
-        () => {
-          setDisplayed((prev) =>
-            isDeleting ? currentWord.slice(0, prev.length - 1) : currentWord.slice(0, prev.length + 1)
-          );
-        },
-        isDeleting ? deleteSpeed : typeSpeed
-      );
-    }
-
-    return () => window.clearTimeout(timeoutId);
-  }, [words, wordIndex, displayed, isDeleting, typeSpeed, deleteSpeed, pauseMs]);
-
-  return displayed;
-}
 
 export default function Hero({ onResumeClick, checkingResume }) {
   const typedRole = useTypingEffect(PERSONAL_INFO.typingRoles);
 
-  const scrollToSection = (event, id) => {
+  const handleScroll = (event, id) => {
     event.preventDefault();
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    scrollToSection(id, { updateHash: true });
   };
 
   return (
@@ -72,11 +34,11 @@ export default function Hero({ onResumeClick, checkingResume }) {
             className="hero-content"
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
           >
             <div className="hero-badge">
               <span className="status-dot" aria-hidden="true" />
-              <span>B.Tech CSE · {PERSONAL_INFO.academicYear} at ABESEC</span>
+              <span>B.Tech CSE · {PERSONAL_INFO.academicYear} at {PERSONAL_INFO.collegeShort}</span>
             </div>
 
             <h1 className="hero-title">
@@ -98,7 +60,7 @@ export default function Hero({ onResumeClick, checkingResume }) {
               <a
                 href="#projects"
                 className="btn btn-primary"
-                onClick={(e) => scrollToSection(e, 'projects')}
+                onClick={(e) => handleScroll(e, 'projects')}
               >
                 <span>Explore My Work</span>
                 <ArrowRight size={17} aria-hidden="true" />
@@ -107,7 +69,7 @@ export default function Hero({ onResumeClick, checkingResume }) {
               <a
                 href="#contact"
                 className="btn btn-secondary"
-                onClick={(e) => scrollToSection(e, 'contact')}
+                onClick={(e) => handleScroll(e, 'contact')}
               >
                 <Mail size={16} aria-hidden="true" />
                 <span>Contact Me</span>
@@ -151,7 +113,7 @@ export default function Hero({ onResumeClick, checkingResume }) {
             className="hero-visual"
             initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.72, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.72, delay: 0.12, ease: EASE_OUT_EXPO }}
           >
             <div className="avatar-stage">
               <div className="avatar-glow-ring" aria-hidden="true" />
@@ -196,7 +158,7 @@ export default function Hero({ onResumeClick, checkingResume }) {
       <a
         href="#about"
         className="hero-scroll-hint"
-        onClick={(e) => scrollToSection(e, 'about')}
+        onClick={(e) => handleScroll(e, 'about')}
         aria-label="Scroll down to About section"
       >
         <span>Scroll</span>
