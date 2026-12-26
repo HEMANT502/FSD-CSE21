@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   CheckCircle2,
@@ -25,6 +25,23 @@ const MOOD_ICONS = {
 
 export default function TansenShowcase({ project, onInspect }) {
   const [mood, setMood] = useState(TANSEN_MOODS[0].id);
+  const moodBtnRefs = useRef([]);
+  const activeMood = TANSEN_MOODS.find((item) => item.id === mood) || TANSEN_MOODS[0];
+
+  const handleMoodKeyDown = (event, index) => {
+    const total = TANSEN_MOODS.length;
+    let nextIndex = -1;
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % total;
+    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + total) % total;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = total - 1;
+
+    if (nextIndex !== -1) {
+      event.preventDefault();
+      setMood(TANSEN_MOODS[nextIndex].id);
+      moodBtnRefs.current[nextIndex]?.focus();
+    }
+  };
 
   return (
     <motion.article
@@ -61,7 +78,9 @@ export default function TansenShowcase({ project, onInspect }) {
           <div className="atmosphere-header">
             <div>
               <p className="atmosphere-label">Mood Theme Concept Preview</p>
-              <p className="atmosphere-note">Visual atmosphere preview only</p>
+              <p className="atmosphere-note" aria-live="polite">
+                {activeMood.atmosphereTag} · Visual preview only
+              </p>
             </div>
             <div className="soundwave" aria-hidden="true">
               <span className="soundwave-bar" />
@@ -72,17 +91,27 @@ export default function TansenShowcase({ project, onInspect }) {
             </div>
           </div>
 
-          <div className="mood-switcher" role="group" aria-label="Preview weather atmosphere">
-            {TANSEN_MOODS.map((item) => {
+          <div
+            className="mood-switcher"
+            role="radiogroup"
+            aria-label="Preview weather atmosphere"
+          >
+            {TANSEN_MOODS.map((item, index) => {
               const MoodIcon = MOOD_ICONS[item.id] || Cloud;
               const isActive = mood === item.id;
               return (
                 <button
                   key={item.id}
+                  ref={(el) => {
+                    moodBtnRefs.current[index] = el;
+                  }}
                   type="button"
+                  role="radio"
+                  aria-checked={isActive}
+                  tabIndex={isActive ? 0 : -1}
                   className={`mood-btn ${isActive ? 'mood-btn--active' : ''}`}
-                  aria-pressed={isActive}
                   onClick={() => setMood(item.id)}
+                  onKeyDown={(e) => handleMoodKeyDown(e, index)}
                 >
                   <MoodIcon size={13} aria-hidden="true" />
                   <span>{item.label}</span>
@@ -90,6 +119,8 @@ export default function TansenShowcase({ project, onInspect }) {
               );
             })}
           </div>
+
+          <p className="mood-palette-hint">{activeMood.paletteHint}</p>
         </div>
       </div>
 
