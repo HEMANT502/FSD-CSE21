@@ -11,6 +11,7 @@ import {
   Linkedin,
   Loader2,
   Mail,
+  RotateCcw,
   Send,
 } from 'lucide-react';
 import SectionHeader from './SectionHeader';
@@ -129,6 +130,8 @@ export default function Contact({ onNotify }) {
     }
 
     setSubmitting(true);
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 12000);
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -136,6 +139,7 @@ export default function Contact({ onNotify }) {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
+        signal: controller.signal,
         body: JSON.stringify({
           name: form.name.trim(),
           email: form.email.trim(),
@@ -149,20 +153,36 @@ export default function Contact({ onNotify }) {
       }
 
       setForm(INITIAL_FORM);
+      setTouched({});
       setStatus({
         type: 'success',
         message: 'Message sent successfully! Thank you for reaching out — I will get back to you soon.',
       });
-    } catch {
+      onNotify?.({ type: 'success', message: 'Message sent successfully.' });
+    } catch (error) {
+      const isTimeout = error?.name === 'AbortError';
       setStatus({
         type: 'error',
-        message:
-          'Could not send your message through the configured endpoint. You can still send it directly via your email app using the button below.',
+        message: isTimeout
+          ? 'The request timed out. Please try again or use the email draft button below.'
+          : 'Could not send your message through the configured endpoint. You can still send it directly via your email app using the button below.',
         mailtoUrl: buildMailtoUrl(PERSONAL_INFO.email, form),
       });
     } finally {
+      window.clearTimeout(timeoutId);
       setSubmitting(false);
     }
+  };
+
+  const hasFormInput = Boolean(
+    form.name.trim() || form.email.trim() || form.subject.trim() || form.message.trim()
+  );
+
+  const handleReset = () => {
+    setForm(INITIAL_FORM);
+    setTouched({});
+    setErrors({});
+    setStatus(null);
   };
 
   return (
@@ -449,6 +469,13 @@ export default function Contact({ onNotify }) {
                   <Mail size={16} aria-hidden="true" />
                   <span>Email Directly</span>
                 </a>
+
+                {hasFormInput && !submitting && (
+                  <button type="button" className="btn btn-ghost btn-sm" onClick={handleReset}>
+                    <RotateCcw size={14} aria-hidden="true" />
+                    <span>Clear</span>
+                  </button>
+                )}
               </div>
 
               {!CONTACT_CONFIG.endpoint && (
