@@ -13,7 +13,13 @@ import {
   Mail,
   Send,
 } from 'lucide-react';
+import SectionHeader from './SectionHeader';
 import { CONTACT_CONFIG, PERSONAL_INFO } from '../data/portfolioData';
+import {
+  buildMailtoUrl,
+  validateContactForm,
+} from '../utils/contact';
+import { createFadeUp } from '../utils/motion';
 import '../styles/contact.css';
 
 const INITIAL_FORM = {
@@ -23,41 +29,12 @@ const INITIAL_FORM = {
   message: '',
 };
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function validateForm(values) {
-  const errors = {};
-  if (!values.name.trim() || values.name.trim().length < 2) {
-    errors.name = 'Please enter your name (at least 2 characters).';
-  }
-  if (!values.email.trim()) {
-    errors.email = 'Please enter your email address.';
-  } else if (!EMAIL_PATTERN.test(values.email.trim())) {
-    errors.email = 'Please enter a valid email address.';
-  }
-  if (!values.subject.trim() || values.subject.trim().length < 3) {
-    errors.subject = 'Please enter a brief subject (at least 3 characters).';
-  }
-  if (!values.message.trim() || values.message.trim().length < 10) {
-    errors.message = 'Please write a message of at least 10 characters.';
-  }
-  return errors;
-}
-
-export default function Contact() {
+export default function Contact({ onNotify }) {
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState(null); // { type: 'info' | 'success' | 'error', message, mailtoUrl? }
   const [copied, setCopied] = useState(false);
-
-  const buildMailtoUrl = (values) => {
-    const subject = encodeURIComponent(values.subject.trim() || 'Portfolio Inquiry');
-    const body = encodeURIComponent(
-      `Hi Hemant,\n\n${values.message.trim()}\n\n— ${values.name.trim()}\n${values.email.trim()}`
-    );
-    return `mailto:${PERSONAL_INFO.email}?subject=${subject}&body=${body}`;
-  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -80,7 +57,7 @@ export default function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const validationErrors = validateForm(form);
+    const validationErrors = validateContactForm(form, CONTACT_CONFIG.maxMessageLength);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       setStatus(null);
@@ -95,7 +72,7 @@ export default function Contact() {
         type: 'info',
         message:
           'Your form looks great! Direct message sending is not configured yet because no backend or email service endpoint is connected. Use the button below to open this pre-filled draft in your email app, or configure VITE_CONTACT_ENDPOINT in portfolioData.js / .env.',
-        mailtoUrl: buildMailtoUrl(form),
+        mailtoUrl: buildMailtoUrl(PERSONAL_INFO.email, form),
       });
       return;
     }
@@ -130,7 +107,7 @@ export default function Contact() {
         type: 'error',
         message:
           'Could not send your message through the configured endpoint. You can still send it directly via your email app using the button below.',
-        mailtoUrl: buildMailtoUrl(form),
+        mailtoUrl: buildMailtoUrl(PERSONAL_INFO.email, form),
       });
     } finally {
       setSubmitting(false);
@@ -140,28 +117,15 @@ export default function Contact() {
   return (
     <section id="contact" className="section">
       <div className="container">
-        <motion.div
-          className="section-header"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.55 }}
-        >
-          <span className="section-eyebrow">Get In Touch</span>
-          <h2 className="section-title">
-            <span className="gradient-text">{CONTACT_CONFIG.heading}</span>
-          </h2>
-          <p className="section-subtitle">{CONTACT_CONFIG.intro}</p>
-        </motion.div>
+        <SectionHeader
+          eyebrow="Get In Touch"
+          title={CONTACT_CONFIG.heading}
+          subtitle={CONTACT_CONFIG.intro}
+          useGradientText
+        />
 
         <div className="contact-grid">
-          <motion.div
-            className="contact-info-panel"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.52 }}
-          >
+          <motion.div className="contact-info-panel" {...createFadeUp(0, 24)}>
             <div className="glass-card contact-channel-card">
               <div className="contact-channel-left">
                 <div className="contact-channel-icon" aria-hidden="true">
@@ -263,13 +227,7 @@ export default function Contact() {
             </div>
           </motion.div>
 
-          <motion.div
-            className="glass-card contact-form-card"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.56, delay: 0.08 }}
-          >
+          <motion.div className="glass-card contact-form-card" {...createFadeUp(0.08, 24)}>
             <form className="contact-form" onSubmit={handleSubmit} noValidate>
               <div className="form-row-2">
                 <div className="form-field">
