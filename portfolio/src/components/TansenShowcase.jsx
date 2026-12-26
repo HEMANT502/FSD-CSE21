@@ -8,6 +8,8 @@ import {
   Eye,
   Github,
   Info,
+  Pause,
+  Play,
   Snowflake,
   Sparkles,
   Sun,
@@ -25,6 +27,7 @@ const MOOD_ICONS = {
 
 export default function TansenShowcase({ project, onInspect }) {
   const [mood, setMood] = useState(TANSEN_MOODS[0].id);
+  const [waveActive, setWaveActive] = useState(true);
   const moodBtnRefs = useRef([]);
   const activeMood = TANSEN_MOODS.find((item) => item.id === mood) || TANSEN_MOODS[0];
 
@@ -82,12 +85,29 @@ export default function TansenShowcase({ project, onInspect }) {
                 {activeMood.atmosphereTag} · Visual preview only
               </p>
             </div>
-            <div className="soundwave" aria-hidden="true">
-              <span className="soundwave-bar" />
-              <span className="soundwave-bar" />
-              <span className="soundwave-bar" />
-              <span className="soundwave-bar" />
-              <span className="soundwave-bar" />
+            <div className="wave-controls">
+              <div
+                className={`soundwave ${waveActive ? '' : 'soundwave--paused'}`}
+                aria-hidden="true"
+              >
+                <span className="soundwave-bar" />
+                <span className="soundwave-bar" />
+                <span className="soundwave-bar" />
+                <span className="soundwave-bar" />
+                <span className="soundwave-bar" />
+              </div>
+              <button
+                type="button"
+                className="wave-toggle-btn"
+                aria-label={
+                  waveActive ? 'Pause decorative wave animation' : 'Resume decorative wave animation'
+                }
+                aria-pressed={!waveActive}
+                title={waveActive ? 'Pause wave motion' : 'Play wave motion'}
+                onClick={() => setWaveActive((prev) => !prev)}
+              >
+                {waveActive ? <Pause size={12} aria-hidden="true" /> : <Play size={12} aria-hidden="true" />}
+              </button>
             </div>
           </div>
 
