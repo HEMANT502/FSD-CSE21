@@ -1,20 +1,14 @@
 import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react';
-import { NAV_LINKS, PERSONAL_INFO } from '../data/portfolioData';
+import { NAV_LINKS, PERSONAL_INFO, PROJECTS } from '../data/portfolioData';
+import { scrollToSection, scrollToTop } from '../utils/scroll';
 import '../styles/footer.css';
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   const handleNavClick = (event, id) => {
     event.preventDefault();
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    scrollToSection(id, { updateHash: true });
   };
 
   return (
@@ -26,14 +20,14 @@ export default function Footer() {
               {PERSONAL_INFO.name}
               <span className="navbar-logo-dot">.</span>
             </p>
-            <p className="footer-brand-role">Full Stack Developer</p>
+            <p className="footer-brand-role">{PERSONAL_INFO.title}</p>
             <p className="footer-brand-note">
-              B.Tech Computer Science Engineering student at {PERSONAL_INFO.college}, passionate
-              about modern web applications and problem solving.
+              {PERSONAL_INFO.degree} student ({PERSONAL_INFO.academicYear}) at{' '}
+              {PERSONAL_INFO.college}, passionate about modern web applications and problem solving.
             </p>
           </div>
 
-          <div>
+          <nav aria-label="Footer navigation">
             <h2 className="footer-heading">Quick Navigation</h2>
             <ul className="footer-nav-list">
               {NAV_LINKS.map((link) => (
@@ -48,12 +42,27 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
+          </nav>
+
+          <div>
+            <h2 className="footer-heading">Projects</h2>
+            <ul className="footer-project-list">
+              {PROJECTS.map((project) => (
+                <li key={project.id}>
+                  <a
+                    href="#projects"
+                    className="footer-nav-link"
+                    onClick={(e) => handleNavClick(e, 'projects')}
+                  >
+                    {project.shortTitle}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="footer-connect">
-            <h2 className="footer-heading" style={{ marginBottom: 0 }}>
-              Connect
-            </h2>
+            <h2 className="footer-heading footer-connect-heading">Connect</h2>
             <div className="footer-socials">
               <a
                 href={PERSONAL_INFO.githubUrl}
@@ -91,7 +100,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <p className="footer-copy">
-            &copy; {year} {PERSONAL_INFO.name}. Built with React &amp; Vite.
+            &copy; {year} {PERSONAL_INFO.name}. Built with React, Vite &amp; Framer Motion.
           </p>
 
           <button type="button" className="back-to-top" onClick={scrollToTop}>
