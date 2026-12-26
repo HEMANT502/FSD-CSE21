@@ -130,7 +130,11 @@ export default function Hero({ onResumeClick, checkingResume }) {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.72, delay: 0.12, ease: EASE_OUT_EXPO }}
           >
-            <div className="avatar-stage">
+            <motion.div
+              className="avatar-stage"
+              whileHover={{ scale: 1.02 }}
+              transition={{ type: 'spring', stiffness: 220, damping: 24 }}
+            >
               <div className="avatar-glow-ring" aria-hidden="true" />
               <div className="avatar-orbit-ring" aria-hidden="true" />
 
@@ -142,6 +146,8 @@ export default function Hero({ onResumeClick, checkingResume }) {
                     className="avatar-image"
                     width="420"
                     height="420"
+                    decoding="async"
+                    fetchPriority="high"
                   />
                 </div>
               </div>
@@ -165,7 +171,7 @@ export default function Hero({ onResumeClick, checkingResume }) {
                 <Code2 />
                 <span>Full Stack</span>
               </div>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>
