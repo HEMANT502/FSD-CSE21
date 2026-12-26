@@ -1,30 +1,38 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import SectionHeader from './SectionHeader';
-import { ABOUT_INFO } from '../data/portfolioData';
+import { ABOUT_INFO, PERSONAL_INFO } from '../data/portfolioData';
 import { getIcon } from '../data/icons';
 import { EASE_OUT_EXPO, createFadeUp } from '../utils/motion';
 import '../styles/about.css';
 
 export default function About() {
   const [activeTabId, setActiveTabId] = useState(ABOUT_INFO.tabs[0].id);
+  const tabRefs = useRef([]);
   const activeTab =
     ABOUT_INFO.tabs.find((tab) => tab.id === activeTabId) || ABOUT_INFO.tabs[0];
+
+  const selectTabByIndex = (nextIndex) => {
+    const nextTab = ABOUT_INFO.tabs[nextIndex];
+    if (!nextTab) return;
+    setActiveTabId(nextTab.id);
+    tabRefs.current[nextIndex]?.focus();
+  };
 
   const handleTabKeyDown = (event, index) => {
     const { tabs } = ABOUT_INFO;
     if (event.key === 'ArrowRight') {
       event.preventDefault();
-      setActiveTabId(tabs[(index + 1) % tabs.length].id);
+      selectTabByIndex((index + 1) % tabs.length);
     } else if (event.key === 'ArrowLeft') {
       event.preventDefault();
-      setActiveTabId(tabs[(index - 1 + tabs.length) % tabs.length].id);
+      selectTabByIndex((index - 1 + tabs.length) % tabs.length);
     } else if (event.key === 'Home') {
       event.preventDefault();
-      setActiveTabId(tabs[0].id);
+      selectTabByIndex(0);
     } else if (event.key === 'End') {
       event.preventDefault();
-      setActiveTabId(tabs[tabs.length - 1].id);
+      selectTabByIndex(tabs.length - 1);
     }
   };
 
@@ -57,6 +65,9 @@ export default function About() {
                     return (
                       <button
                         key={tab.id}
+                        ref={(el) => {
+                          tabRefs.current[index] = el;
+                        }}
                         id={`about-tab-${tab.id}`}
                         type="button"
                         role="tab"
@@ -95,12 +106,19 @@ export default function About() {
               </AnimatePresence>
             </div>
 
-            <div className="about-footer-tags">
-              {ABOUT_INFO.tags.map((tag) => (
-                <span key={tag} className="about-pill">
-                  {tag}
-                </span>
-              ))}
+            <div className="about-card-footer">
+              <div className="about-meta-line">
+                <span>{PERSONAL_INFO.collegeFull}</span>
+                <span aria-hidden="true">·</span>
+                <span>{PERSONAL_INFO.degree}</span>
+              </div>
+              <div className="about-footer-tags">
+                {ABOUT_INFO.tags.map((tag) => (
+                  <span key={tag} className="about-pill">
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </div>
           </motion.article>
 
