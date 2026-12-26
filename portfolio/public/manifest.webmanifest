@@ -1,0 +1,16 @@
+{
+  "name": "Hemant Kumar Thakur — Developer Portfolio",
+  "short_name": "Hemant Portfolio",
+  "description": "Computer Science Student & Full Stack Developer portfolio built with React and Vite.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080A12",
+  "theme_color": "#080A12",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
