@@ -1,13 +1,24 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 /**
  * Checks whether the configured resume PDF actually exists before downloading.
- * Note: Dev servers and SPA hosts may return 200 OK with text/html for missing files,
- * so we verify the content-type is PDF (or octet-stream) rather than HTML.
+ * Uses an AbortController timeout and unmount guard so pending requests never
+ * update state after unmount. Also verifies content-type because SPA servers
+ * return 200 OK with text/html for missing static files.
  */
-export function useResumeDownload(onUnavailable) {
+export function useResumeDownload(onUnavailable, onNotify) {
   const [checking, setChecking] = useState(false);
+  const mountedRef = useRef(true);
+  const abortRef = useRef(null);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      abortRef.current?.abort();
+    };
+  }, []);
 
   const handleResumeDownload = useCallback(async () => {
     const url = PERSONAL_INFO.resumePath;
@@ -16,9 +27,18 @@ export function useResumeDownload(onUnavailable) {
       return;
     }
 
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const timeoutId = window.setTimeout(() => controller.abort(), 8000);
+
     setChecking(true);
     try {
-      const response = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+      const response = await fetch(url, {
+        method: 'HEAD',
+        cache: 'no-store',
+        signal: controller.signal,
+      });
       const contentType = (response.headers.get('content-type') || '').toLowerCase();
       const isValidPdf =
         response.ok &&
@@ -37,12 +57,18 @@ export function useResumeDownload(onUnavailable) {
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+      onNotify?.({ type: 'success', message: 'Resume download started.' });
     } catch {
-      onUnavailable?.();
+      if (mountedRef.current) {
+        onUnavailable?.();
+      }
     } finally {
-      setChecking(false);
+      window.clearTimeout(timeoutId);
+      if (mountedRef.current) {
+        setChecking(false);
+      }
     }
-  }, [onUnavailable]);
+  }, [onUnavailable, onNotify]);
 
   return { handleResumeDownload, checking };
 }
