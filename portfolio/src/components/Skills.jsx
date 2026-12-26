@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import SectionHeader from './SectionHeader';
 import { SKILL_CATEGORIES, TOTAL_SKILLS_COUNT } from '../data/portfolioData';
 import { getIcon } from '../data/icons';
-import { createFadeUp } from '../utils/motion';
+import { EASE_OUT_EXPO } from '../utils/motion';
 import '../styles/skills.css';
 
 export default function Skills() {
@@ -63,46 +63,52 @@ export default function Skills() {
         </p>
 
         <div className={`skills-grid ${selectedCategory !== 'all' ? 'skills-grid--filtered' : ''}`}>
-          {visibleCategories.map((category, index) => {
-            const CategoryIcon = getIcon(category.icon);
-            return (
-              <motion.article
-                key={category.id}
-                className="glass-card skill-category-card"
-                {...createFadeUp(index * 0.06, 20)}
-              >
-                <div className="skill-cat-header">
-                  <div
-                    className={`skill-cat-icon skill-cat-icon--${category.accent}`}
-                    aria-hidden="true"
-                  >
-                    <CategoryIcon size={20} />
-                  </div>
-                  <div className="skill-cat-heading">
-                    <div className="skill-cat-title-row">
-                      <h3 className="skill-cat-title">{category.title}</h3>
-                      <span className="skill-cat-count" aria-label={`${category.skills.length} items`}>
-                        {category.skills.length}
-                      </span>
+          <AnimatePresence mode="popLayout">
+            {visibleCategories.map((category, index) => {
+              const CategoryIcon = getIcon(category.icon);
+              return (
+                <motion.article
+                  key={category.id}
+                  layout
+                  className="glass-card skill-category-card"
+                  initial={{ opacity: 0, y: 18, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.28, delay: index * 0.04, ease: EASE_OUT_EXPO }}
+                >
+                  <div className="skill-cat-header">
+                    <div
+                      className={`skill-cat-icon skill-cat-icon--${category.accent}`}
+                      aria-hidden="true"
+                    >
+                      <CategoryIcon size={20} />
                     </div>
-                    <p className="skill-cat-desc">{category.description}</p>
+                    <div className="skill-cat-heading">
+                      <div className="skill-cat-title-row">
+                        <h3 className="skill-cat-title">{category.title}</h3>
+                        <span className="skill-cat-count" aria-label={`${category.skills.length} items`}>
+                          {category.skills.length}
+                        </span>
+                      </div>
+                      <p className="skill-cat-desc">{category.description}</p>
+                    </div>
                   </div>
-                </div>
 
-                <ul className="skill-chip-list">
-                  {category.skills.map((skill) => {
-                    const SkillIcon = getIcon(skill.icon);
-                    return (
-                      <li key={skill.name} className="skill-chip">
-                        <SkillIcon aria-hidden="true" />
-                        <span>{skill.name}</span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </motion.article>
-            );
-          })}
+                  <ul className="skill-chip-list">
+                    {category.skills.map((skill) => {
+                      const SkillIcon = getIcon(skill.icon);
+                      return (
+                        <li key={skill.name} className="skill-chip">
+                          <SkillIcon aria-hidden="true" />
+                          <span>{skill.name}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </motion.article>
+              );
+            })}
+          </AnimatePresence>
         </div>
       </div>
     </section>
