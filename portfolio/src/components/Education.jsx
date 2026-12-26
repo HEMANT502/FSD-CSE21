@@ -37,10 +37,18 @@ export default function Education() {
                     </div>
                   </div>
 
-                  <span className="education-year-badge">
-                    <Calendar size={14} aria-hidden="true" />
-                    <span>{entry.period}</span>
-                  </span>
+                  <div className="education-badge-group">
+                    {entry.status && (
+                      <span className="education-status-pill">
+                        <span className="status-dot" aria-hidden="true" />
+                        <span>{entry.status}</span>
+                      </span>
+                    )}
+                    <span className="education-year-badge">
+                      <Calendar size={14} aria-hidden="true" />
+                      <span>{entry.period}</span>
+                    </span>
+                  </div>
                 </div>
 
                 <div className="education-meta">
@@ -51,6 +59,21 @@ export default function Education() {
                 </div>
 
                 <p className="education-summary">{entry.summary}</p>
+
+                <dl className="education-snapshot">
+                  <div className="education-snapshot-cell">
+                    <dt>Institution</dt>
+                    <dd>{entry.shortInstitution || entry.institution}</dd>
+                  </div>
+                  <div className="education-snapshot-cell">
+                    <dt>Current Year</dt>
+                    <dd>{entry.period}</dd>
+                  </div>
+                  <div className="education-snapshot-cell">
+                    <dt>Core Areas</dt>
+                    <dd>{entry.focus?.length || 0} Topics</dd>
+                  </div>
+                </dl>
 
                 {entry.focus?.length > 0 && (
                   <div className="education-focus-wrap">
