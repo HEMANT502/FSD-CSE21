@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import SectionHeader from './SectionHeader';
 import { SKILL_CATEGORIES } from '../data/portfolioData';
@@ -6,6 +7,13 @@ import { createFadeUp } from '../utils/motion';
 import '../styles/skills.css';
 
 export default function Skills() {
+  const [selectedCategory, setSelectedCategory] = useState('all');
+
+  const visibleCategories =
+    selectedCategory === 'all'
+      ? SKILL_CATEGORIES
+      : SKILL_CATEGORIES.filter((category) => category.id === selectedCategory);
+
   return (
     <section id="skills" className="section">
       <div className="container">
@@ -16,14 +24,39 @@ export default function Skills() {
           subtitle="Technologies and computer science fundamentals I actively learn, practice, and build with."
         />
 
-        <div className="skills-grid">
-          {SKILL_CATEGORIES.map((category, index) => {
+        <div className="filter-bar" role="group" aria-label="Filter skills by category">
+          <button
+            type="button"
+            className={`filter-tab ${selectedCategory === 'all' ? 'filter-tab--active' : ''}`}
+            aria-pressed={selectedCategory === 'all'}
+            onClick={() => setSelectedCategory('all')}
+          >
+            <span>All</span>
+          </button>
+          {SKILL_CATEGORIES.map((category) => {
+            const isActive = selectedCategory === category.id;
+            return (
+              <button
+                key={category.id}
+                type="button"
+                className={`filter-tab ${isActive ? 'filter-tab--active' : ''}`}
+                aria-pressed={isActive}
+                onClick={() => setSelectedCategory(category.id)}
+              >
+                <span>{category.title}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className={`skills-grid ${selectedCategory !== 'all' ? 'skills-grid--filtered' : ''}`}>
+          {visibleCategories.map((category, index) => {
             const CategoryIcon = getIcon(category.icon);
             return (
               <motion.article
                 key={category.id}
                 className="glass-card skill-category-card"
-                {...createFadeUp(index * 0.07, 24)}
+                {...createFadeUp(index * 0.06, 20)}
               >
                 <div className="skill-cat-header">
                   <div
