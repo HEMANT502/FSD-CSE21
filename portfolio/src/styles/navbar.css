@@ -8,7 +8,7 @@
   left: 0;
   right: 0;
   height: var(--nav-height);
-  z-index: 100;
+  z-index: var(--z-navbar);
   display: flex;
   align-items: center;
   transition: background var(--transition-smooth), border-color var(--transition-smooth),
@@ -17,11 +17,11 @@
 }
 
 .navbar--scrolled {
-  background: rgba(8, 10, 18, 0.78);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.4);
+  background: rgba(8, 10, 18, 0.84);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-bottom-color: rgba(139, 92, 246, 0.16);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
 }
 
 .navbar-inner {
@@ -125,8 +125,8 @@
 .mobile-menu-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 98;
-  background: rgba(4, 6, 12, 0.65);
+  z-index: var(--z-backdrop);
+  background: rgba(4, 6, 12, 0.68);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
@@ -136,17 +136,19 @@
   top: calc(var(--nav-height) + 10px);
   left: 1rem;
   right: 1rem;
-  z-index: 99;
+  z-index: var(--z-drawer);
   padding: 1.25rem;
   border-radius: var(--radius-lg);
   background: rgba(12, 15, 27, 0.96);
-  border: 1px solid rgba(139, 92, 246, 0.3);
+  border: 1px solid rgba(139, 92, 246, 0.34);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
+  max-height: calc(100svh - var(--nav-height) - 24px);
+  overflow-y: auto;
 }
 
 .mobile-menu-link {
@@ -155,6 +157,7 @@
   justify-content: space-between;
   padding: 0.8rem 1rem;
   border-radius: var(--radius-sm);
+  border: 1px solid transparent;
   font-family: var(--font-tech);
   font-size: 0.96rem;
   font-weight: 500;
@@ -166,13 +169,20 @@
 .mobile-menu-link--active {
   color: #ffffff;
   background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(59, 130, 246, 0.14));
-  border: 1px solid rgba(139, 92, 246, 0.28);
+  border-color: rgba(139, 92, 246, 0.3);
 }
 
 .mobile-menu-divider {
   height: 1px;
   background: rgba(255, 255, 255, 0.08);
   margin: 0.5rem 0;
+}
+
+@media (max-width: 1080px) {
+  .navbar-link {
+    padding: 0.46rem 0.78rem;
+    font-size: 0.84rem;
+  }
 }
 
 @media (max-width: 960px) {
