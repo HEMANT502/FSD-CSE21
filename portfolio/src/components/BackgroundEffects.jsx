@@ -7,34 +7,68 @@ export default function BackgroundEffects() {
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return undefined;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motionQuery.matches) return undefined;
 
     const ctx = canvas.getContext('2d');
     if (!ctx) return undefined;
 
-    let animationFrameId;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+    let animationFrameId = 0;
+    let resizeTimer = 0;
+    let isDisposed = false;
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let particles = [];
 
-    const particleCount = Math.min(48, Math.max(22, Math.floor((width * height) / 28000)));
-    const particles = Array.from({ length: particleCount }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.28,
-      vy: (Math.random() - 0.5) * 0.28,
-      radius: Math.random() * 1.8 + 0.7,
-      hue: Math.random() > 0.45 ? '139, 92, 246' : '59, 130, 246',
-      alpha: Math.random() * 0.45 + 0.2,
-    }));
+    const createParticles = () => {
+      const isCompact = width < 768;
+      const maxCount = isCompact ? 20 : 46;
+      const minCount = isCompact ? 12 : 22;
+      const count = Math.min(maxCount, Math.max(minCount, Math.floor((width * height) / 30000)));
+
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * (isCompact ? 0.2 : 0.28),
+        vy: (Math.random() - 0.5) * (isCompact ? 0.2 : 0.28),
+        radius: Math.random() * 1.7 + 0.7,
+        hue: Math.random() > 0.45 ? '139, 92, 246' : '59, 130, 246',
+        alpha: Math.random() * 0.42 + 0.18,
+      }));
+    };
+
+    const configureCanvas = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      createParticles();
+    };
 
     const handleResize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(configureCanvas, 160);
+    };
+
+    const stopLoop = () => {
+      if (animationFrameId) {
+        window.cancelAnimationFrame(animationFrameId);
+        animationFrameId = 0;
+      }
     };
 
     const render = () => {
+      if (isDisposed || document.hidden || motionQuery.matches) {
+        stopLoop();
+        return;
+      }
+
       ctx.clearRect(0, 0, width, height);
+      const connectionDist = width < 768 ? 105 : 132;
 
       for (let i = 0; i < particles.length; i += 1) {
         const p = particles[i];
@@ -57,11 +91,11 @@ export default function BackgroundEffects() {
           const dy = p.y - q.y;
           const dist = Math.hypot(dx, dy);
 
-          if (dist < 130) {
+          if (dist < connectionDist) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(139, 92, 246, ${(1 - dist / 130) * 0.12})`;
+            ctx.strokeStyle = `rgba(139, 92, 246, ${(1 - dist / connectionDist) * 0.12})`;
             ctx.lineWidth = 0.8;
             ctx.stroke();
           }
@@ -71,12 +105,36 @@ export default function BackgroundEffects() {
       animationFrameId = window.requestAnimationFrame(render);
     };
 
-    window.addEventListener('resize', handleResize);
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopLoop();
+      } else if (!animationFrameId && !motionQuery.matches) {
+        render();
+      }
+    };
+
+    const handleMotionChange = (event) => {
+      if (event.matches) {
+        stopLoop();
+        ctx.clearRect(0, 0, width, height);
+      } else if (!document.hidden && !animationFrameId) {
+        render();
+      }
+    };
+
+    configureCanvas();
+    window.addEventListener('resize', handleResize, { passive: true });
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    motionQuery.addEventListener?.('change', handleMotionChange);
     render();
 
     return () => {
+      isDisposed = true;
+      window.clearTimeout(resizeTimer);
       window.removeEventListener('resize', handleResize);
-      window.cancelAnimationFrame(animationFrameId);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      motionQuery.removeEventListener?.('change', handleMotionChange);
+      stopLoop();
     };
   }, []);
 
@@ -86,6 +144,7 @@ export default function BackgroundEffects() {
       <div className="bg-orb bg-orb--blue" />
       <div className="bg-orb bg-orb--violet" />
       <div className="bg-grid" />
+      <div className="bg-vignette" />
       <canvas ref={canvasRef} className="bg-particles" />
     </div>
   );
