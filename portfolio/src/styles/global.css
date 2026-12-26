@@ -565,6 +565,201 @@ a {
   background: rgba(139, 92, 246, 0.62);
 }
 
+/* Scroll Progress Reading Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: calc(var(--z-navbar) + 2);
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, #8b5cf6 0%, #3b82f6 55%, #22d3ee 100%);
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.7);
+  pointer-events: none;
+}
+
+/* Shared Filter Tab Bar (Skills & Projects) */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 0 auto 2rem;
+}
+
+.filter-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.52rem 1.05rem;
+  border-radius: var(--radius-full);
+  background: rgba(16, 19, 33, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: var(--text-secondary);
+  font-family: var(--font-tech);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.filter-tab:hover {
+  color: #ffffff;
+  border-color: rgba(139, 92, 246, 0.42);
+}
+
+.filter-tab--active {
+  color: #ffffff;
+  border-color: rgba(139, 92, 246, 0.62);
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(59, 130, 246, 0.2));
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.24);
+}
+
+.filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.3rem;
+  height: 1.25rem;
+  padding: 0 0.35rem;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+}
+
+.filter-tab--active .filter-count {
+  background: rgba(139, 92, 246, 0.45);
+  color: #ffffff;
+}
+
+/* Toast Notifications */
+.toast-region {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-toast);
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  width: min(92vw, 440px);
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.78rem 0.95rem 0.78rem 1.05rem;
+  border-radius: 14px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  font-size: 0.87rem;
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+}
+
+.toast--info {
+  background: rgba(14, 24, 48, 0.94);
+  border: 1px solid rgba(59, 130, 246, 0.48);
+  color: #dbeafe;
+}
+
+.toast--success {
+  background: rgba(10, 32, 28, 0.94);
+  border: 1px solid rgba(16, 185, 129, 0.48);
+  color: #d1fae5;
+}
+
+.toast--error {
+  background: rgba(40, 14, 24, 0.94);
+  border: 1px solid rgba(244, 63, 94, 0.48);
+  color: #ffe4e6;
+}
+
+.toast-icon {
+  flex-shrink: 0;
+}
+
+.toast-message {
+  flex: 1;
+}
+
+.toast-close {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  color: inherit;
+  opacity: 0.75;
+  cursor: pointer;
+  transition: opacity var(--transition-fast), background var(--transition-fast);
+}
+
+.toast-close:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Error Boundary Fallback */
+.error-boundary-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: var(--bg-primary);
+}
+
+.error-boundary-card {
+  max-width: 460px;
+  width: 100%;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* Floating Back-to-Top Button */
+.fab-top {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: var(--z-fab);
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 19, 33, 0.88);
+  border: 1px solid rgba(139, 92, 246, 0.42);
+  color: #ddd6fe;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48), 0 0 18px rgba(139, 92, 246, 0.22);
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.fab-top:hover {
+  background: var(--gradient-brand);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 14px 32px rgba(139, 92, 246, 0.45);
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {
