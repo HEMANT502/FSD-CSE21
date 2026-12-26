@@ -17,6 +17,7 @@ import SectionHeader from './SectionHeader';
 import { CONTACT_CONFIG, PERSONAL_INFO } from '../data/portfolioData';
 import {
   buildMailtoUrl,
+  isHoneypotTriggered,
   validateContactForm,
 } from '../utils/contact';
 import { createFadeUp } from '../utils/motion';
@@ -27,22 +28,36 @@ const INITIAL_FORM = {
   email: '',
   subject: '',
   message: '',
+  website: '', // honeypot field for automated bots
 };
 
 export default function Contact({ onNotify }) {
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
+  const [touched, setTouched] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState(null); // { type: 'info' | 'success' | 'error', message, mailtoUrl? }
   const [copied, setCopied] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
-    if (errors[name]) {
+    const nextForm = { ...form, [name]: value };
+    setForm(nextForm);
+    if (touched[name]) {
+      const nextErrors = validateContactForm(nextForm, CONTACT_CONFIG.maxMessageLength);
+      setErrors((prev) => ({ ...prev, [name]: nextErrors[name] || '' }));
+    } else if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
     }
     if (status) setStatus(null);
+  };
+
+  const handleBlur = (e) => {
+    const { name } = e.target;
+    if (name === 'website') return;
+    setTouched((prev) => ({ ...prev, [name]: true }));
+    const fieldErrors = validateContactForm(form, CONTACT_CONFIG.maxMessageLength);
+    setErrors((prev) => ({ ...prev, [name]: fieldErrors[name] || '' }));
   };
 
   const handleCopyEmail = async () => {
@@ -57,8 +72,16 @@ export default function Contact({ onNotify }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isHoneypotTriggered(form.website)) {
+      setForm(INITIAL_FORM);
+      setTouched({});
+      setErrors({});
+      return;
+    }
+
     const validationErrors = validateContactForm(form, CONTACT_CONFIG.maxMessageLength);
     if (Object.keys(validationErrors).length > 0) {
+      setTouched({ name: true, email: true, subject: true, message: true });
       setErrors(validationErrors);
       setStatus(null);
       return;
@@ -229,6 +252,20 @@ export default function Contact({ onNotify }) {
 
           <motion.div className="glass-card contact-form-card" {...createFadeUp(0.08, 24)}>
             <form className="contact-form" onSubmit={handleSubmit} noValidate>
+              {/* Visually hidden honeypot field to deter automated spam */}
+              <div className="form-honeypot" aria-hidden="true">
+                <label htmlFor="contact-website">Leave this field empty</label>
+                <input
+                  id="contact-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={form.website}
+                  onChange={handleChange}
+                />
+              </div>
+
               <div className="form-row-2">
                 <div className="form-field">
                   <label htmlFor="contact-name" className="form-label">
@@ -242,7 +279,9 @@ export default function Contact({ onNotify }) {
                     placeholder="Your name"
                     value={form.name}
                     onChange={handleChange}
+                    onBlur={handleBlur}
                     autoComplete="name"
+                    maxLength={100}
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? 'error-name' : undefined}
                   />
@@ -266,7 +305,9 @@ export default function Contact({ onNotify }) {
                     placeholder="you@example.com"
                     value={form.email}
                     onChange={handleChange}
+                    onBlur={handleBlur}
                     autoComplete="email"
+                    maxLength={160}
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? 'error-email' : undefined}
                   />
@@ -291,6 +332,8 @@ export default function Contact({ onNotify }) {
                   placeholder="Project idea, opportunity, or collaboration"
                   value={form.subject}
                   onChange={handleChange}
+                  onBlur={handleBlur}
+                  maxLength={140}
                   aria-invalid={Boolean(errors.subject)}
                   aria-describedby={errors.subject ? 'error-subject' : undefined}
                 />
@@ -303,9 +346,20 @@ export default function Contact({ onNotify }) {
               </div>
 
               <div className="form-field">
-                <label htmlFor="contact-message" className="form-label">
-                  Message
-                </label>
+                <div className="form-label-row">
+                  <label htmlFor="contact-message" className="form-label">
+                    Message
+                  </label>
+                  <span
+                    className={`form-char-count ${
+                      form.message.length > CONTACT_CONFIG.maxMessageLength * 0.9
+                        ? 'form-char-count--near'
+                        : ''
+                    }`}
+                  >
+                    {form.message.length} / {CONTACT_CONFIG.maxMessageLength}
+                  </span>
+                </div>
                 <textarea
                   id="contact-message"
                   name="message"
@@ -313,6 +367,8 @@ export default function Contact({ onNotify }) {
                   placeholder="Tell me about what you'd like to build or discuss..."
                   value={form.message}
                   onChange={handleChange}
+                  onBlur={handleBlur}
+                  maxLength={CONTACT_CONFIG.maxMessageLength}
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? 'error-message' : undefined}
                 />
@@ -347,7 +403,12 @@ export default function Contact({ onNotify }) {
               )}
 
               <div className="form-actions">
-                <button type="submit" className="btn btn-primary" disabled={submitting}>
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={submitting}
+                  aria-busy={submitting}
+                >
                   {submitting ? (
                     <Loader2 size={16} className="spin-icon" aria-hidden="true" />
                   ) : (
