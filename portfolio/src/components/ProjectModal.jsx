@@ -1,8 +1,56 @@
-import { CheckCircle2, ExternalLink, Github, Info, Sparkles } from 'lucide-react';
+import { useEffect } from 'react';
+import {
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Github,
+  Info,
+  Sparkles,
+} from 'lucide-react';
 import Modal from './Modal';
 import StatusBadge from './StatusBadge';
 
-export default function ProjectModal({ project, onClose }) {
+export default function ProjectModal({
+  project,
+  projects = [],
+  onSelectProject,
+  onClose,
+}) {
+  const currentIndex = project
+    ? projects.findIndex((item) => item.id === project.id)
+    : -1;
+  const canNavigate = projects.length > 1 && currentIndex !== -1 && Boolean(onSelectProject);
+
+  const handlePrev = () => {
+    if (!canNavigate) return;
+    const prevIndex = (currentIndex - 1 + projects.length) % projects.length;
+    onSelectProject(projects[prevIndex]);
+  };
+
+  const handleNext = () => {
+    if (!canNavigate) return;
+    const nextIndex = (currentIndex + 1) % projects.length;
+    onSelectProject(projects[nextIndex]);
+  };
+
+  useEffect(() => {
+    if (!project || !canNavigate) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        handlePrev();
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        handleNext();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  });
+
   return (
     <Modal
       isOpen={Boolean(project)}
@@ -88,34 +136,60 @@ export default function ProjectModal({ project, onClose }) {
             </div>
           )}
 
-          <div className="modal-actions">
-            {project.githubUrl && (
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary btn-sm"
-              >
-                <Github size={15} aria-hidden="true" />
-                <span>View Source on GitHub</span>
-              </a>
-            )}
+          <div className="modal-footer-bar">
+            <div className="modal-actions">
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary btn-sm"
+                >
+                  <Github size={15} aria-hidden="true" />
+                  <span>View Source on GitHub</span>
+                </a>
+              )}
 
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-secondary btn-sm"
-              >
-                <ExternalLink size={15} aria-hidden="true" />
-                <span>Open Live Demo</span>
-              </a>
-            )}
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary btn-sm"
+                >
+                  <ExternalLink size={15} aria-hidden="true" />
+                  <span>Open Live Demo</span>
+                </a>
+              )}
 
-            <button type="button" className="btn btn-ghost btn-sm" onClick={onClose}>
-              Close
-            </button>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={onClose}>
+                Close
+              </button>
+            </div>
+
+            {canNavigate && (
+              <div className="modal-pager" aria-label="Browse projects">
+                <button
+                  type="button"
+                  className="modal-pager-btn"
+                  onClick={handlePrev}
+                  aria-label="Previous project"
+                >
+                  <ChevronLeft size={16} aria-hidden="true" />
+                </button>
+                <span className="modal-pager-count">
+                  {currentIndex + 1} / {projects.length}
+                </span>
+                <button
+                  type="button"
+                  className="modal-pager-btn"
+                  onClick={handleNext}
+                  aria-label="Next project"
+                >
+                  <ChevronRight size={16} aria-hidden="true" />
+                </button>
+              </div>
+            )}
           </div>
         </>
       )}

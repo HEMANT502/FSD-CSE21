@@ -250,7 +250,12 @@ export default function Projects() {
         </p>
       </div>
 
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <ProjectModal
+        project={selectedProject}
+        projects={filteredProjects}
+        onSelectProject={setSelectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   );
 }
