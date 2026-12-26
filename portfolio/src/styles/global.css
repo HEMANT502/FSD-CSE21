@@ -82,6 +82,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-size: 16px;
@@ -788,7 +789,10 @@ html {
   .floating-badge,
   .typing-cursor,
   .soundwave-bar,
-  .status-dot {
+  .status-dot,
+  .avatar-glow-ring,
+  .avatar-orbit-ring,
+  .avatar-frame {
     animation: none !important;
   }
 
@@ -797,5 +801,22 @@ html {
   *::after {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+/* Improved touch targets on coarse pointer / mobile devices */
+@media (pointer: coarse) {
+  .mood-btn,
+  .filter-tab,
+  .icon-action-btn,
+  .modal-close,
+  .modal-pager-btn {
+    min-height: 40px;
+  }
+
+  .icon-action-btn,
+  .modal-close,
+  .modal-pager-btn {
+    min-width: 40px;
   }
 }

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import {
   CheckCircle2,
   ChevronLeft,
@@ -22,17 +22,17 @@ export default function ProjectModal({
     : -1;
   const canNavigate = projects.length > 1 && currentIndex !== -1 && Boolean(onSelectProject);
 
-  const handlePrev = () => {
+  const handlePrev = useCallback(() => {
     if (!canNavigate) return;
     const prevIndex = (currentIndex - 1 + projects.length) % projects.length;
     onSelectProject(projects[prevIndex]);
-  };
+  }, [canNavigate, currentIndex, onSelectProject, projects]);
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     if (!canNavigate) return;
     const nextIndex = (currentIndex + 1) % projects.length;
     onSelectProject(projects[nextIndex]);
-  };
+  }, [canNavigate, currentIndex, onSelectProject, projects]);
 
   useEffect(() => {
     if (!project || !canNavigate) return undefined;
@@ -49,7 +49,7 @@ export default function ProjectModal({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  });
+  }, [project, canNavigate, handlePrev, handleNext]);
 
   return (
     <Modal
