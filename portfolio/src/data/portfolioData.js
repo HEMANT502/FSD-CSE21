@@ -1,9 +1,18 @@
 /**
  * Centralized Portfolio Configuration
  * -----------------------------------
- * Update personal details, resume path, social links, skills,
- * projects, education, and contact endpoint here.
+ * Single source of truth for personal details, navigation, about narrative,
+ * skills, projects (including Tansen mood presets), education, and contact.
+ *
+ * Important: Only list authentic details and real URLs.
+ * Empty URL strings automatically hide link buttons throughout the UI.
  */
+
+const COLLEGE_SHORT = 'ABESEC';
+const COLLEGE_FULL = 'ABES Engineering College';
+const DEGREE = 'B.Tech Computer Science Engineering';
+const ACADEMIC_YEAR = '2nd Year';
+const LOCATION = 'India';
 
 export const PERSONAL_INFO = {
   logoText: 'HEMANT',
@@ -16,13 +25,16 @@ export const PERSONAL_INFO = {
     'Problem Solver',
   ],
   heroIntro:
-    "I'm a Computer Science Engineering student at ABESEC, passionate about building modern web applications, exploring new technologies and solving real-world problems through code.",
-  college: 'ABESEC (ABES Engineering College)',
-  degree: 'B.Tech Computer Science Engineering',
-  academicYear: '2nd Year',
-  location: 'India',
+    `I'm a Computer Science Engineering student at ${COLLEGE_FULL}, passionate about building modern web applications, exploring new technologies and solving real-world problems through code.`,
+  collegeShort: COLLEGE_SHORT,
+  college: `${COLLEGE_SHORT} (${COLLEGE_FULL})`,
+  collegeFull: COLLEGE_FULL,
+  degree: DEGREE,
+  academicYear: ACADEMIC_YEAR,
+  location: LOCATION,
   email: 'hemantkumarthakur1484@gmail.com',
   githubUrl: 'https://github.com/HEMANT502',
+  githubHandle: '@HEMANT502',
   // Leave empty ("") or null to keep LinkedIn hidden until a valid URL is provided.
   linkedinUrl: '',
   avatarPath: '/avatar.png',
@@ -43,17 +55,45 @@ export const NAV_LINKS = [
 export const ABOUT_INFO = {
   heading: 'About Me',
   eyebrow: 'Get to know me',
-  paragraphs: [
-    "I'm Hemant Kumar Thakur, a second-year B.Tech Computer Science Engineering student at ABESEC. I'm passionate about programming, web development and building applications that solve practical problems.",
-    'I enjoy working with modern frontend technologies, exploring backend development and strengthening my programming fundamentals through C++, Data Structures and Algorithms, and Object-Oriented Programming.',
-    'I believe in learning by building and continuously improving my development skills.',
+  subtitle: 'Combining computer science fundamentals with modern full-stack engineering.',
+  tabs: [
+    {
+      id: 'overview',
+      label: 'Overview',
+      fileName: 'hemant.profile.md',
+      paragraphs: [
+        `I'm Hemant Kumar Thakur, a second-year ${DEGREE} student at ${COLLEGE_FULL}. I'm passionate about programming, web development and building applications that solve practical problems.`,
+        'I enjoy working with modern frontend technologies, exploring backend development and strengthening my programming fundamentals through C++, Data Structures and Algorithms, and Object-Oriented Programming.',
+        'I believe in learning by building and continuously improving my development skills.',
+      ],
+    },
+    {
+      id: 'focus',
+      label: 'Focus Areas',
+      fileName: 'focus.areas.md',
+      paragraphs: [
+        'On the frontend, I focus on crafting responsive, accessible, and clean interfaces using HTML5, CSS3, JavaScript, and React.js.',
+        'On the backend and data side, I am exploring Node.js, Express.js, GraphQL, and MongoDB to understand full-stack API architecture and data flow.',
+        'Alongside web engineering, I practice problem solving with C++, Data Structures & Algorithms, Object-Oriented Programming, and Operating Systems concepts.',
+      ],
+    },
+    {
+      id: 'approach',
+      label: 'Approach',
+      fileName: 'build.mindset.md',
+      paragraphs: [
+        'I prefer starting with clear structure and readable code rather than unnecessary complexity, keeping components modular and easy to maintain.',
+        'Every project — from structured C++ systems like Electricity Billing and Lost & Found to my in-development Tansen concept — is an opportunity to apply core fundamentals in a real context.',
+      ],
+    },
   ],
+  tags: ['Problem Solving', 'Modern Web Apps', 'C++ & OOP', 'Continuous Learning'],
   highlights: [
     {
       icon: 'graduationCap',
       label: 'Education',
-      value: 'B.Tech CSE · 2nd Year',
-      subtext: 'ABESEC (ABES Engineering College)',
+      value: `B.Tech CSE · ${ACADEMIC_YEAR}`,
+      subtext: `${COLLEGE_SHORT} (${COLLEGE_FULL})`,
     },
     {
       icon: 'code',
@@ -64,7 +104,7 @@ export const ABOUT_INFO = {
     {
       icon: 'mapPin',
       label: 'Location',
-      value: 'India',
+      value: LOCATION,
       subtext: 'Open to learning & collaboration',
     },
     {
@@ -135,6 +175,38 @@ export const SKILL_CATEGORIES = [
   },
 ];
 
+export const TOTAL_SKILLS_COUNT = SKILL_CATEGORIES.reduce(
+  (sum, category) => sum + category.skills.length,
+  0
+);
+
+export const TANSEN_MOODS = [
+  {
+    id: 'rainy',
+    label: 'Rainy',
+    paletteHint: 'Deep blue mist & reflective ambient glow',
+    atmosphereTag: 'Calm & Acoustic Mood Concept',
+  },
+  {
+    id: 'sunny',
+    label: 'Sunny',
+    paletteHint: 'Warm golden tint & bright harmonic energy',
+    atmosphereTag: 'Upbeat & Vibrant Mood Concept',
+  },
+  {
+    id: 'cloudy',
+    label: 'Cloudy',
+    paletteHint: 'Soft violet haze & balanced slate tones',
+    atmosphereTag: 'Mellow & Lo-Fi Mood Concept',
+  },
+  {
+    id: 'cold',
+    label: 'Cold',
+    paletteHint: 'Crisp cyan aurora & frosty glass depth',
+    atmosphereTag: 'Ethereal & Ambient Mood Concept',
+  },
+];
+
 /**
  * Projects Configuration
  * ----------------------
@@ -149,6 +221,7 @@ export const PROJECTS = [
     tagline: 'Atmosphere-driven music discovery matched to real-time weather.',
     status: 'In Development',
     statusTone: 'development',
+    category: 'Web Concept',
     featured: true,
     image: '/project-tansen.jpg',
     imageAlt:
@@ -183,6 +256,7 @@ export const PROJECTS = [
     tagline: 'Structured & object-oriented billing computation in C++.',
     status: 'Completed',
     statusTone: 'completed',
+    category: 'C++ Application',
     featured: false,
     image: '/project-billing.jpg',
     imageAlt:
@@ -207,6 +281,7 @@ export const PROJECTS = [
     tagline: 'Indexed item tracking and claim status management in C++.',
     status: 'Completed',
     statusTone: 'completed',
+    category: 'C++ Application',
     featured: false,
     image: '/project-lost-found.jpg',
     imageAlt:
@@ -230,10 +305,12 @@ export const PROJECTS = [
 export const EDUCATION = [
   {
     id: 'abesec-btech',
-    degree: 'B.Tech Computer Science Engineering',
-    institution: 'ABESEC (ABES Engineering College)',
-    period: '2nd Year',
-    location: 'India',
+    degree: DEGREE,
+    institution: `${COLLEGE_SHORT} (${COLLEGE_FULL})`,
+    shortInstitution: COLLEGE_FULL,
+    period: ACADEMIC_YEAR,
+    status: 'Currently Pursuing',
+    location: LOCATION,
     focus: [
       'Data Structures & Algorithms',
       'Object-Oriented Programming',
@@ -249,7 +326,7 @@ export const EDUCATION = [
  * Contact Form Integration Point
  * ------------------------------
  * To enable live message submissions without a custom backend:
- * 1. Create a form on Formspree (https://formspree.io) or Web3Forms / EmailJS / your API.
+ * 1. Create a form on Formspree (https://formspree.io) or a compatible JSON POST endpoint.
  * 2. Set `VITE_CONTACT_ENDPOINT=https://formspree.io/f/your-form-id` in a `.env` file,
  *    OR replace `endpoint` below directly.
  * While `endpoint` is empty, the form still validates inputs and clearly informs
@@ -258,5 +335,6 @@ export const EDUCATION = [
 export const CONTACT_CONFIG = {
   heading: "Let's Build Something Together.",
   intro: "Have an idea, project or opportunity? I'd love to connect and collaborate.",
+  maxMessageLength: 1500,
   endpoint: import.meta.env.VITE_CONTACT_ENDPOINT || '',
 };
