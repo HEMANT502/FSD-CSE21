@@ -12,7 +12,7 @@ import {
   MapPin,
   Terminal,
 } from 'lucide-react';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import { PERSONAL_INFO, PROJECTS, TOTAL_SKILLS_COUNT } from '../data/portfolioData';
 import { useTypingEffect } from '../hooks/useTypingEffect';
 import { EASE_OUT_EXPO } from '../utils/motion';
 import { scrollToSection } from '../utils/scroll';
@@ -107,6 +107,21 @@ export default function Hero({ onResumeClick, checkingResume }) {
                 <span>github.com/HEMANT502</span>
               </a>
             </div>
+
+            <dl className="hero-snapshot" aria-label="Portfolio overview">
+              <div className="hero-snapshot-item">
+                <dt className="hero-snapshot-label">Projects</dt>
+                <dd className="hero-snapshot-value">{PROJECTS.length}</dd>
+              </div>
+              <div className="hero-snapshot-item">
+                <dt className="hero-snapshot-label">Skills &amp; Core CS</dt>
+                <dd className="hero-snapshot-value">{TOTAL_SKILLS_COUNT}</dd>
+              </div>
+              <div className="hero-snapshot-item">
+                <dt className="hero-snapshot-label">B.Tech CSE</dt>
+                <dd className="hero-snapshot-value">{PERSONAL_INFO.academicYear}</dd>
+              </div>
+            </dl>
           </motion.div>
 
           <motion.div
