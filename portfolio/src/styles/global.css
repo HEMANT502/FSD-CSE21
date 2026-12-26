@@ -177,11 +177,21 @@ a {
 .bg-grid {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 35%, transparent 100%);
+}
+
+.bg-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 85% 75% at 50% 45%,
+    transparent 45%,
+    rgba(4, 6, 12, 0.58) 100%
+  );
 }
 
 .bg-orb {
@@ -332,12 +342,12 @@ a {
 /* Glassmorphism Card Utility */
 .glass-card {
   position: relative;
-  background: var(--bg-glass);
+  background: linear-gradient(155deg, rgba(20, 24, 42, 0.62) 0%, rgba(12, 15, 27, 0.56) 100%);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.05);
   transition: border-color var(--transition-smooth), background var(--transition-smooth),
     transform var(--transition-smooth), box-shadow var(--transition-smooth);
 }
