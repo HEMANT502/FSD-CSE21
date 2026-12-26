@@ -1,37 +1,27 @@
 import { motion } from 'framer-motion';
 import { Calendar, GraduationCap, MapPin } from 'lucide-react';
+import SectionHeader from './SectionHeader';
 import { EDUCATION } from '../data/portfolioData';
+import { createFadeUp } from '../utils/motion';
 import '../styles/education.css';
 
 export default function Education() {
   return (
     <section id="education" className="section">
       <div className="container">
-        <motion.div
-          className="section-header"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.55 }}
-        >
-          <span className="section-eyebrow">Academic Path</span>
-          <h2 className="section-title">
-            My <span className="gradient-accent">Education</span>
-          </h2>
-          <p className="section-subtitle">
-            Building strong theoretical roots alongside practical software engineering experience.
-          </p>
-        </motion.div>
+        <SectionHeader
+          eyebrow="Academic Path"
+          title="My"
+          accent="Education"
+          subtitle="Building strong theoretical roots alongside practical software engineering experience."
+        />
 
-        <div className="education-timeline">
+        <ol className="education-timeline">
           {EDUCATION.map((entry, index) => (
-            <motion.div
+            <motion.li
               key={entry.id}
               className="education-item"
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.55, delay: index * 0.1 }}
+              {...createFadeUp(index * 0.1, 20)}
             >
               <span className="education-marker" aria-hidden="true" />
 
@@ -65,19 +55,19 @@ export default function Education() {
                 {entry.focus?.length > 0 && (
                   <div className="education-focus-wrap">
                     <p className="education-focus-label">Core Focus Areas</p>
-                    <div className="education-focus-list">
+                    <ul className="education-focus-list">
                       {entry.focus.map((topic) => (
-                        <span key={topic} className="education-focus-chip">
+                        <li key={topic} className="education-focus-chip">
                           {topic}
-                        </span>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 )}
               </article>
-            </motion.div>
+            </motion.li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
