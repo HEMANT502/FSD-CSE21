@@ -118,13 +118,13 @@ a {
 }
 
 ::selection {
-  background: rgba(139, 92, 246, 0.42);
+  background: rgba(139, 92, 246, 0.5);
   color: #ffffff;
 }
 
 /* Focus accessibility */
 :focus-visible {
-  outline: 2px solid var(--accent-purple);
+  outline: 2px solid #a78bfa;
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -134,13 +134,14 @@ a {
   position: fixed;
   top: -100px;
   left: 16px;
-  z-index: 9999;
+  z-index: var(--z-skip);
   padding: 10px 18px;
   border-radius: var(--radius-sm);
   background: var(--gradient-brand);
   color: #ffffff;
   font-weight: 600;
   font-size: 0.875rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
   transition: top var(--transition-fast);
 }
 
@@ -157,7 +158,7 @@ a {
 
 .main-content {
   position: relative;
-  z-index: 1;
+  z-index: var(--z-content);
 }
 
 /* Animated Futuristic Backdrop */
@@ -450,7 +451,7 @@ a {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: var(--z-modal);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -556,13 +557,19 @@ a {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(139, 92, 246, 0.38);
+  background: rgba(139, 92, 246, 0.45);
   border-radius: 999px;
   border: 2px solid var(--bg-primary);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(139, 92, 246, 0.62);
+  background: rgba(139, 92, 246, 0.72);
+}
+
+/* Firefox scrollbar support */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 92, 246, 0.48) var(--bg-primary);
 }
 
 /* Scroll Progress Reading Bar */
