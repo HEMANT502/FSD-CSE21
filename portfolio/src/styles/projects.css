@@ -121,17 +121,17 @@
 .featured-atmosphere--rainy {
   background: linear-gradient(
     180deg,
-    rgba(14, 24, 54, 0.18) 0%,
-    rgba(59, 130, 246, 0.22) 55%,
-    rgba(8, 10, 18, 0.92) 100%
+    rgba(14, 28, 66, 0.22) 0%,
+    rgba(59, 130, 246, 0.28) 55%,
+    rgba(8, 10, 18, 0.94) 100%
   );
 }
 
 .featured-atmosphere--sunny {
   background: linear-gradient(
     180deg,
-    rgba(245, 158, 11, 0.14) 0%,
-    rgba(251, 191, 36, 0.18) 48%,
+    rgba(245, 158, 11, 0.16) 0%,
+    rgba(251, 191, 36, 0.24) 48%,
     rgba(8, 10, 18, 0.9) 100%
   );
 }
@@ -139,18 +139,18 @@
 .featured-atmosphere--cloudy {
   background: linear-gradient(
     180deg,
-    rgba(139, 92, 246, 0.18) 0%,
-    rgba(148, 163, 184, 0.2) 52%,
-    rgba(8, 10, 18, 0.92) 100%
+    rgba(139, 92, 246, 0.2) 0%,
+    rgba(148, 163, 184, 0.24) 52%,
+    rgba(8, 10, 18, 0.93) 100%
   );
 }
 
 .featured-atmosphere--cold {
   background: linear-gradient(
     180deg,
-    rgba(34, 211, 238, 0.16) 0%,
-    rgba(56, 189, 248, 0.22) 52%,
-    rgba(8, 10, 18, 0.92) 100%
+    rgba(34, 211, 238, 0.18) 0%,
+    rgba(56, 189, 248, 0.26) 52%,
+    rgba(8, 10, 18, 0.93) 100%
   );
 }
 
@@ -203,11 +203,43 @@
 }
 
 /* Animated Sound Waves */
+.wave-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
 .soundwave {
   display: inline-flex;
   align-items: flex-end;
   gap: 3px;
   height: 18px;
+}
+
+.soundwave--paused .soundwave-bar {
+  animation-play-state: paused;
+  opacity: 0.5;
+}
+
+.wave-toggle-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #e4e4e7;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.wave-toggle-btn:hover {
+  background: rgba(139, 92, 246, 0.28);
+  border-color: rgba(139, 92, 246, 0.6);
+  color: #ffffff;
 }
 
 .soundwave-bar {
@@ -282,6 +314,13 @@
   background: rgba(139, 92, 246, 0.3);
   border-color: rgba(139, 92, 246, 0.7);
   box-shadow: 0 0 14px rgba(139, 92, 246, 0.3);
+}
+
+.mood-palette-hint {
+  margin-top: 0.55rem;
+  font-size: 0.74rem;
+  color: #cbd5e1;
+  opacity: 0.85;
 }
 
 .featured-body {
