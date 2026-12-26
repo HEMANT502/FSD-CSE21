@@ -1,12 +1,32 @@
-import { motion } from 'framer-motion';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import SectionHeader from './SectionHeader';
 import { ABOUT_INFO } from '../data/portfolioData';
 import { getIcon } from '../data/icons';
-import { createFadeUp } from '../utils/motion';
+import { EASE_OUT_EXPO, createFadeUp } from '../utils/motion';
 import '../styles/about.css';
 
 export default function About() {
-  const defaultTab = ABOUT_INFO.tabs[0];
+  const [activeTabId, setActiveTabId] = useState(ABOUT_INFO.tabs[0].id);
+  const activeTab =
+    ABOUT_INFO.tabs.find((tab) => tab.id === activeTabId) || ABOUT_INFO.tabs[0];
+
+  const handleTabKeyDown = (event, index) => {
+    const { tabs } = ABOUT_INFO;
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      setActiveTabId(tabs[(index + 1) % tabs.length].id);
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      setActiveTabId(tabs[(index - 1 + tabs.length) % tabs.length].id);
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      setActiveTabId(tabs[0].id);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      setActiveTabId(tabs[tabs.length - 1].id);
+    }
+  };
 
   return (
     <section id="about" className="section">
@@ -21,22 +41,58 @@ export default function About() {
         <div className="about-layout">
           <motion.article className="glass-card about-story" {...createFadeUp(0, 24)}>
             <div>
-              <div className="about-story-header" aria-hidden="true">
-                <div className="about-terminal-dots">
-                  <span />
-                  <span />
-                  <span />
+              <div className="about-story-topbar">
+                <div className="about-story-header" aria-hidden="true">
+                  <div className="about-terminal-dots">
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+                  <span className="about-story-label">{activeTab.fileName}</span>
                 </div>
-                <span className="about-story-label">{defaultTab.fileName}</span>
+
+                <div className="about-tabs" role="tablist" aria-label="Profile sections">
+                  {ABOUT_INFO.tabs.map((tab, index) => {
+                    const isSelected = tab.id === activeTab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        id={`about-tab-${tab.id}`}
+                        type="button"
+                        role="tab"
+                        aria-selected={isSelected}
+                        aria-controls={`about-panel-${tab.id}`}
+                        tabIndex={isSelected ? 0 : -1}
+                        className={`about-tab ${isSelected ? 'about-tab--active' : ''}`}
+                        onClick={() => setActiveTabId(tab.id)}
+                        onKeyDown={(e) => handleTabKeyDown(e, index)}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
-              <div className="about-paragraphs">
-                {defaultTab.paragraphs.map((paragraph, index) => (
-                  <p key={index} className="about-paragraph">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeTab.id}
+                  id={`about-panel-${activeTab.id}`}
+                  role="tabpanel"
+                  aria-labelledby={`about-tab-${activeTab.id}`}
+                  className="about-paragraphs"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
+                >
+                  {activeTab.paragraphs.map((paragraph, index) => (
+                    <p key={index} className="about-paragraph">
+                      {paragraph}
+                    </p>
+                  ))}
+                </motion.div>
+              </AnimatePresence>
             </div>
 
             <div className="about-footer-tags">
