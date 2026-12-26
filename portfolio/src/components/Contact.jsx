@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   AlertCircle,
@@ -38,6 +38,9 @@ export default function Contact({ onNotify }) {
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState(null); // { type: 'info' | 'success' | 'error', message, mailtoUrl? }
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef(0);
+
+  useEffect(() => () => window.clearTimeout(copyTimerRef.current), []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -60,13 +63,38 @@ export default function Contact({ onNotify }) {
     setErrors((prev) => ({ ...prev, [name]: fieldErrors[name] || '' }));
   };
 
+  const copyTextWithFallback = async (text) => {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+
+    const tempArea = document.createElement('textarea');
+    tempArea.value = text;
+    tempArea.setAttribute('readonly', '');
+    tempArea.style.position = 'fixed';
+    tempArea.style.opacity = '0';
+    document.body.appendChild(tempArea);
+    tempArea.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(tempArea);
+    return ok;
+  };
+
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(PERSONAL_INFO.email);
+      const ok = await copyTextWithFallback(PERSONAL_INFO.email);
+      if (!ok) throw new Error('Copy unavailable');
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
+      onNotify?.({ type: 'success', message: 'Email address copied to clipboard.' });
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(() => setCopied(false), 2200);
     } catch {
       setCopied(false);
+      onNotify?.({
+        type: 'info',
+        message: `Could not copy automatically. Email: ${PERSONAL_INFO.email}`,
+      });
     }
   };
 
