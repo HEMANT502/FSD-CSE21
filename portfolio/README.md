@@ -1,6 +1,21 @@
 # Hemant Kumar Thakur — Developer Portfolio
 
-A dark futuristic, responsive personal developer portfolio built with **React**, **Vite**, **Framer Motion**, **Lucide React**, and modular CSS.
+A dark futuristic, responsive personal developer portfolio built with **React 19**, **Vite 6**, **Framer Motion**, **Lucide React**, and modular CSS.
+
+## Highlights
+
+- **Dark Futuristic Glassmorphic Aesthetic** — Midnight navy canvas (`#080a12`) accented with purple (`#8b5cf6`), electric blue (`#3b82f6`), cyan highlights, subtle grid texture, and a visibility-aware particle canvas.
+- **Modular Architecture** — Cleanly decomposed components (`TansenShowcase`, `ProjectCard`, `ProjectModal`, `SectionHeader`, `StatusBadge`, `Modal`, `Toast`, `ErrorBoundary`, `ScrollProgress`, `BackToTopFab`), shared hooks, and pure utility modules.
+- **Interactive Experience**:
+  - Sticky navigation bar with scroll progress bar, active section tracking, and focus-managed mobile drawer.
+  - Hero typewriter role indicator with live `prefers-reduced-motion` support and authentic portfolio snapshot counters derived from data.
+  - About section with keyboard-accessible profile tabs (`Overview`, `Focus Areas`, `Approach`) and roving arrow-key focus.
+  - Skills section with interactive category filters, count badges, and `AnimatePresence` layout transitions.
+  - Projects section with status filtering (`All Projects`, `Completed`, `In Development`), dedicated Tansen mood atmosphere showcase with decorative soundwave motion toggle, and a keyboard-navigable project details modal.
+  - Education timeline with academic snapshot metadata and pursuing status badge.
+  - Contact form with blur-triggered validation, live character counter, honeypot field, resilient clipboard copy fallback, form reset, toast notifications, and `AbortController` submission timeout.
+- **Accessibility & SEO** — Skip link, semantic landmarks, `aria-current="location"`, focus-trapped dialogs with focus restoration, reference-counted body scroll lock, reduced-motion coverage, touch target sizing, Open Graph & Twitter Card metadata, JSON-LD `Person` schema, `robots.txt`, `manifest.webmanifest`, and `<noscript>` fallback.
+- **Performance** — Vite manual chunk splitting (`react-vendor`, `motion-vendor`, `icons-vendor`), DPR-aware canvas paused when tab is hidden, lazy-loaded project imagery, eager high-priority hero avatar, and resized/compressed public assets (~68% smaller payload).
 
 ## Project Structure
 
@@ -9,24 +24,39 @@ portfolio/
 ├── public/
 │   ├── avatar.png
 │   ├── favicon.svg
+│   ├── manifest.webmanifest
 │   ├── project-billing.jpg
 │   ├── project-lost-found.jpg
-│   └── project-tansen.jpg
+│   ├── project-tansen.jpg
+│   └── robots.txt
 ├── src/
 │   ├── components/
 │   │   ├── About.jsx
+│   │   ├── BackToTopFab.jsx
 │   │   ├── BackgroundEffects.jsx
 │   │   ├── Contact.jsx
 │   │   ├── Education.jsx
+│   │   ├── ErrorBoundary.jsx
 │   │   ├── Footer.jsx
 │   │   ├── Hero.jsx
+│   │   ├── Modal.jsx
 │   │   ├── Navbar.jsx
+│   │   ├── ProjectCard.jsx
+│   │   ├── ProjectModal.jsx
 │   │   ├── Projects.jsx
-│   │   └── Skills.jsx
+│   │   ├── ScrollProgress.jsx
+│   │   ├── SectionHeader.jsx
+│   │   ├── Skills.jsx
+│   │   ├── StatusBadge.jsx
+│   │   ├── TansenShowcase.jsx
+│   │   └── Toast.jsx
 │   ├── data/
+│   │   ├── icons.js
 │   │   └── portfolioData.js
 │   ├── hooks/
-│   │   └── useResumeDownload.js
+│   │   ├── useActiveSection.js
+│   │   ├── useResumeDownload.js
+│   │   └── useTypingEffect.js
 │   ├── styles/
 │   │   ├── about.css
 │   │   ├── contact.css
@@ -37,9 +67,16 @@ portfolio/
 │   │   ├── navbar.css
 │   │   ├── projects.css
 │   │   └── skills.css
+│   ├── utils/
+│   │   ├── contact.js
+│   │   ├── motion.js
+│   │   └── scroll.js
 │   ├── App.jsx
 │   └── main.jsx
+├── tests/
+│   └── contact.test.mjs
 ├── .env.example
+├── CHANGELOG.md
 ├── index.html
 ├── package.json
 └── vite.config.js
@@ -48,59 +85,43 @@ portfolio/
 ## Quick Start
 
 ```bash
+cd portfolio
+
 # Install dependencies
 npm install
 
-# Start the development server
+# Start development server
 npm run dev
+
+# Run unit tests (Node built-in test runner)
+npm test
 
 # Build for production
 npm run build
 
-# Preview the production build locally
+# Preview production build locally
 npm run preview
 ```
 
 ## Customization Guide
 
-All personal details, skills, projects, education, social links, and contact settings live in one file: **`src/data/portfolioData.js`**.
+All personal details, skills, projects, Tansen mood themes, education, social links, and contact settings live in **`src/data/portfolioData.js`**.
 
-### 1. Update Personal Info & Social Links
-Edit `PERSONAL_INFO` in `src/data/portfolioData.js`:
-- `linkedinUrl`: Currently empty (`""`), so LinkedIn stays hidden. Add your full URL (e.g. `"https://www.linkedin.com/in/your-handle"`) when ready.
-- `githubUrl`, `email`, `title`, `typingRoles`, `heroIntro`, etc.
+### 1. Personal Info & Social Links
+Edit `PERSONAL_INFO` in `src/data/portfolioData.js`. Leave `linkedinUrl` empty (`""`) until a real URL is ready so it stays hidden.
 
-### 2. Add Your Resume
-Place your PDF resume at:
-```text
-public/resume.pdf
-```
-No code change is needed — the **Resume** buttons automatically verify whether `public/resume.pdf` exists and trigger a download when found. Until then, visitors see a helpful dialog with an email request shortcut.
+### 2. Resume Download
+Place your PDF resume at `public/resume.pdf`. The app verifies the file exists with a `HEAD` request and validates its content-type before triggering a download. Until present, visitors see an accessible dialog with a pre-filled email request link.
 
-### 3. Add Project GitHub or Live Demo Links
-Inside `PROJECTS` in `src/data/portfolioData.js`, set `githubUrl` or `liveUrl` on any project:
-```js
-githubUrl: 'https://github.com/HEMANT502/your-repo',
-liveUrl: 'https://your-project.vercel.app',
-```
-Buttons appear automatically only when a URL is present.
+### 3. Project Links
+Set `githubUrl` or `liveUrl` on any item in `PROJECTS` when a real URL is ready. Link buttons appear automatically only when populated.
 
-### 4. Connect the Contact Form (Optional)
-The contact form validates inputs on the client. To send real emails without building a backend:
-1. Create a form endpoint on [Formspree](https://formspree.io) (or a compatible JSON POST endpoint).
-2. Copy `.env.example` to `.env` and add your endpoint URL:
+### 4. Contact Form Endpoint (Optional)
+1. Create a form endpoint (e.g., [Formspree](https://formspree.io)).
+2. Copy `.env.example` to `.env` and set:
    ```env
    VITE_CONTACT_ENDPOINT=https://formspree.io/f/your-form-id
    ```
 3. Restart the dev server or redeploy.
 
-Until configured, submitting the form transparently informs visitors that no email backend is connected yet and provides a one-click pre-filled email draft button.
-
-## Deploy on Vercel
-
-1. Push this project to a GitHub repository.
-2. Go to [vercel.com](https://vercel.com) and click **Add New → Project**.
-3. Import your GitHub repository.
-4. Vercel auto-detects **Vite** (`Build Command: npm run build`, `Output Directory: dist`).
-5. *(Optional)* Add `VITE_CONTACT_ENDPOINT` under **Settings → Environment Variables**.
-6. Click **Deploy**.
+When unconfigured, submitting validates inputs and clearly informs visitors that no backend is connected, offering a one-click pre-filled email draft button instead.
