@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import SectionHeader from './SectionHeader';
-import { SKILL_CATEGORIES } from '../data/portfolioData';
+import { SKILL_CATEGORIES, TOTAL_SKILLS_COUNT } from '../data/portfolioData';
 import { getIcon } from '../data/icons';
 import { createFadeUp } from '../utils/motion';
 import '../styles/skills.css';
@@ -13,6 +13,11 @@ export default function Skills() {
     selectedCategory === 'all'
       ? SKILL_CATEGORIES
       : SKILL_CATEGORIES.filter((category) => category.id === selectedCategory);
+
+  const visibleSkillsCount = visibleCategories.reduce(
+    (sum, category) => sum + category.skills.length,
+    0
+  );
 
   return (
     <section id="skills" className="section">
@@ -32,6 +37,7 @@ export default function Skills() {
             onClick={() => setSelectedCategory('all')}
           >
             <span>All</span>
+            <span className="filter-count">{TOTAL_SKILLS_COUNT}</span>
           </button>
           {SKILL_CATEGORIES.map((category) => {
             const isActive = selectedCategory === category.id;
@@ -44,10 +50,17 @@ export default function Skills() {
                 onClick={() => setSelectedCategory(category.id)}
               >
                 <span>{category.title}</span>
+                <span className="filter-count">{category.skills.length}</span>
               </button>
             );
           })}
         </div>
+
+        <p className="skills-summary" aria-live="polite">
+          Showing {visibleSkillsCount} {visibleSkillsCount === 1 ? 'skill' : 'skills'} across{' '}
+          {visibleCategories.length}{' '}
+          {visibleCategories.length === 1 ? 'category' : 'categories'}
+        </p>
 
         <div className={`skills-grid ${selectedCategory !== 'all' ? 'skills-grid--filtered' : ''}`}>
           {visibleCategories.map((category, index) => {
@@ -65,8 +78,13 @@ export default function Skills() {
                   >
                     <CategoryIcon size={20} />
                   </div>
-                  <div>
-                    <h3 className="skill-cat-title">{category.title}</h3>
+                  <div className="skill-cat-heading">
+                    <div className="skill-cat-title-row">
+                      <h3 className="skill-cat-title">{category.title}</h3>
+                      <span className="skill-cat-count" aria-label={`${category.skills.length} items`}>
+                        {category.skills.length}
+                      </span>
+                    </div>
                     <p className="skill-cat-desc">{category.description}</p>
                   </div>
                 </div>
