@@ -1,43 +1,25 @@
 import { motion } from 'framer-motion';
-import { Code2, GraduationCap, MapPin, Sparkles } from 'lucide-react';
+import SectionHeader from './SectionHeader';
 import { ABOUT_INFO } from '../data/portfolioData';
+import { getIcon } from '../data/icons';
+import { createFadeUp } from '../utils/motion';
 import '../styles/about.css';
 
-const ICON_MAP = {
-  graduationCap: GraduationCap,
-  code: Code2,
-  mapPin: MapPin,
-  sparkles: Sparkles,
-};
-
 export default function About() {
+  const defaultTab = ABOUT_INFO.tabs[0];
+
   return (
     <section id="about" className="section">
       <div className="container">
-        <motion.div
-          className="section-header"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.55 }}
-        >
-          <span className="section-eyebrow">{ABOUT_INFO.eyebrow}</span>
-          <h2 className="section-title">
-            About <span className="gradient-accent">Me</span>
-          </h2>
-          <p className="section-subtitle">
-            Combining computer science fundamentals with modern full-stack engineering.
-          </p>
-        </motion.div>
+        <SectionHeader
+          eyebrow={ABOUT_INFO.eyebrow}
+          title="About"
+          accent="Me"
+          subtitle={ABOUT_INFO.subtitle}
+        />
 
         <div className="about-layout">
-          <motion.article
-            className="glass-card about-story"
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55 }}
-          >
+          <motion.article className="glass-card about-story" {...createFadeUp(0, 24)}>
             <div>
               <div className="about-story-header" aria-hidden="true">
                 <div className="about-terminal-dots">
@@ -45,11 +27,11 @@ export default function About() {
                   <span />
                   <span />
                 </div>
-                <span className="about-story-label">hemant.profile.md</span>
+                <span className="about-story-label">{defaultTab.fileName}</span>
               </div>
 
               <div className="about-paragraphs">
-                {ABOUT_INFO.paragraphs.map((paragraph, index) => (
+                {defaultTab.paragraphs.map((paragraph, index) => (
                   <p key={index} className="about-paragraph">
                     {paragraph}
                   </p>
@@ -58,24 +40,22 @@ export default function About() {
             </div>
 
             <div className="about-footer-tags">
-              <span className="about-pill">Problem Solving</span>
-              <span className="about-pill">Modern Web Apps</span>
-              <span className="about-pill">C++ &amp; OOP</span>
-              <span className="about-pill">Continuous Learning</span>
+              {ABOUT_INFO.tags.map((tag) => (
+                <span key={tag} className="about-pill">
+                  {tag}
+                </span>
+              ))}
             </div>
           </motion.article>
 
           <div className="about-highlights">
             {ABOUT_INFO.highlights.map((item, index) => {
-              const Icon = ICON_MAP[item.icon] || Sparkles;
+              const Icon = getIcon(item.icon);
               return (
                 <motion.div
                   key={item.label}
                   className="glass-card info-card"
-                  initial={{ opacity: 0, y: 22 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.48, delay: index * 0.08 }}
+                  {...createFadeUp(index * 0.08, 22)}
                 >
                   <div className="info-card-icon" aria-hidden="true">
                     <Icon size={20} />
