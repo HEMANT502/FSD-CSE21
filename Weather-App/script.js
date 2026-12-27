@@ -56,6 +56,8 @@ const weatherContainer = document.getElementById('weather-container');
 
 const cityNameEl = document.getElementById('city-name');
 const localTimeEl = document.getElementById('local-time');
+const lastUpdatedEl = document.getElementById('last-updated');
+const refreshBtn = document.getElementById('refresh-btn');
 const favoriteBtn = document.getElementById('favorite-btn');
 const favoriteBtnText = document.getElementById('favorite-btn-text');
 const weatherIconEl = document.getElementById('weather-icon');
@@ -291,6 +293,9 @@ const showLoading = (isLoading) => {
   loadingEl.hidden = !isLoading;
   searchBtn.disabled = isLoading;
   locationBtn.disabled = isLoading;
+  if (refreshBtn) {
+    refreshBtn.disabled = isLoading;
+  }
 };
 
 const showError = (message) => {
@@ -501,9 +506,9 @@ const loadWeatherByCityName = async (rawQuery) => {
 /**
  * Loads weather directly from coordinates (used by Favorites, Recent, and Geolocation).
  */
-const loadWeatherByCoords = async (city, saveToRecent = false) => {
+const loadWeatherByCoords = async (city, saveToRecent = false, force = false) => {
   const requestKey = `coords:${createCityKey(city.latitude, city.longitude)}`;
-  if (state.inFlightKey === requestKey) {
+  if (!force && state.inFlightKey === requestKey) {
     return;
   }
 
@@ -869,6 +874,15 @@ const initApp = () => {
 
   // Save/remove favorite city
   favoriteBtn.addEventListener('click', toggleFavoriteCity);
+
+  // Manual refresh current weather
+  if (refreshBtn) {
+    refreshBtn.addEventListener('click', () => {
+      if (state.currentCity) {
+        loadWeatherByCoords(state.currentCity, false, true);
+      }
+    });
+  }
 
   // Clear recent searches
   clearRecentBtn.addEventListener('click', clearRecentSearches);
