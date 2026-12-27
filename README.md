@@ -1,7 +1,8 @@
-# FSD-CSE21
 
 ## 🚀 Live Projects
 
-### 🌦️ Weather Application
+### 🌦️ Weather App
+[Click here to use Weather App](https://hemant502.github.io/FSD-CSE21/Weather-App/)
 
-[**Click Here to Open Weather App**](https://hemant502.github.io/FSD-CSE21/Weather-App/)
+### 🎵 TANSEN – Music & Weather Dashboard
+[Click here to use TANSEN](https://hemant502.github.io/FSD-CSE21/TANSEN/)
