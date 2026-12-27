@@ -18,7 +18,12 @@ const STORAGE_KEYS = {
 };
 
 const MAX_RECENT_SEARCHES = 5;
+const MAX_QUERY_LENGTH = 100;
 const REQUEST_TIMEOUT_MS = 10000;
+const THEME_COLORS = {
+  light: '#f8fafc',
+  dark: '#0f172a',
+};
 
 // Application State
 const state = {
@@ -133,6 +138,42 @@ const writeStorage = (key, value) => {
   } catch (error) {
     // Ignore storage errors (e.g., private browsing quota restrictions)
   }
+};
+
+const isValidCityRecord = (item) =>
+  Boolean(
+    item &&
+      typeof item === 'object' &&
+      typeof item.name === 'string' &&
+      item.name.trim().length > 0 &&
+      typeof item.latitude === 'number' &&
+      Number.isFinite(item.latitude) &&
+      typeof item.longitude === 'number' &&
+      Number.isFinite(item.longitude)
+  );
+
+const sanitizeCityList = (rawList, maxItems = Infinity) => {
+  if (!Array.isArray(rawList)) return [];
+  const seen = new Set();
+  const clean = [];
+
+  for (const item of rawList) {
+    if (!isValidCityRecord(item)) continue;
+    const id = createCityKey(item.latitude, item.longitude);
+    if (seen.has(id)) continue;
+    seen.add(id);
+    clean.push({
+      id,
+      name: item.name.trim(),
+      country: typeof item.country === 'string' ? item.country.trim() : '',
+      region: typeof item.region === 'string' ? item.region.trim() : '',
+      latitude: item.latitude,
+      longitude: item.longitude,
+    });
+    if (clean.length >= maxItems) break;
+  }
+
+  return clean;
 };
 
 /**
@@ -689,11 +730,14 @@ const handleCurrentLocation = () => {
  * Event Listeners & Initialization.
  */
 const initApp = () => {
-  // Load saved preferences and lists
+  // Load saved preferences and validate persisted city lists
   const savedTheme = readStorage(STORAGE_KEYS.theme, 'light');
   const savedUnit = readStorage(STORAGE_KEYS.unit, 'C');
-  state.favorites = readStorage(STORAGE_KEYS.favorites, []);
-  state.recentSearches = readStorage(STORAGE_KEYS.recent, []);
+  state.favorites = sanitizeCityList(readStorage(STORAGE_KEYS.favorites, []));
+  state.recentSearches = sanitizeCityList(
+    readStorage(STORAGE_KEYS.recent, []),
+    MAX_RECENT_SEARCHES
+  );
 
   applyTheme(savedTheme);
   applyUnit(savedUnit);
