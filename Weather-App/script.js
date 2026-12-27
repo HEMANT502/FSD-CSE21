@@ -716,7 +716,11 @@ const renderFavorites = () => {
     if (isActive) {
       selectBtn.setAttribute('aria-current', 'true');
     }
-    selectBtn.addEventListener('click', () => loadWeatherByCoords(city, false));
+    selectBtn.addEventListener('click', () => {
+      cityInput.value = city.name;
+      updateSearchClearButton();
+      loadWeatherByCoords(city, false);
+    });
 
     const removeBtn = document.createElement('button');
     removeBtn.type = 'button';
@@ -772,7 +776,11 @@ const renderRecentSearches = () => {
     if (isActive) {
       selectBtn.setAttribute('aria-current', 'true');
     }
-    selectBtn.addEventListener('click', () => loadWeatherByCoords(city, true));
+    selectBtn.addEventListener('click', () => {
+      cityInput.value = city.name;
+      updateSearchClearButton();
+      loadWeatherByCoords(city, true);
+    });
 
     chip.appendChild(selectBtn);
     recentListEl.appendChild(chip);
