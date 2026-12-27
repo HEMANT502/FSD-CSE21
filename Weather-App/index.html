@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple, clean and responsive Weather Application built with HTML5, CSS3, Vanilla JavaScript, and Open-Meteo APIs." />
+  <title>Weather App</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/partly-cloudy-day.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo">
+        <img src="assets/icons/partly-cloudy-day.svg" alt="" class="logo-icon" width="32" height="32" />
+        <span class="logo-text">Weather App</span>
+      </div>
+
+      <div class="header-controls">
+        <div class="unit-toggle" role="group" aria-label="Temperature unit">
+          <button type="button" id="unit-c" class="unit-btn active" aria-pressed="true">°C</button>
+          <button type="button" id="unit-f" class="unit-btn" aria-pressed="false">°F</button>
+        </div>
+
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Switch to dark mode" title="Toggle dark/light mode">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- Search Section -->
+      <section class="card search-section" aria-label="Search weather">
+        <form id="search-form" class="search-form" novalidate>
+          <label for="city-input" class="sr-only">City name</label>
+          <input
+            type="text"
+            id="city-input"
+            class="search-input"
+            placeholder="Enter city name (e.g., London, Tokyo, Mumbai)"
+            autocomplete="off"
+          />
+          <div class="search-buttons">
+            <button type="submit" id="search-btn" class="btn btn-primary">Search</button>
+            <button type="button" id="location-btn" class="btn btn-secondary" title="Use current location">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+                <circle cx="12" cy="12" r="7" stroke-opacity="0.6"></circle>
+              </svg>
+              <span>My Location</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Loading Indicator -->
+      <div id="loading" class="status-box loading-box" role="status" aria-live="polite" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Loading weather data...</span>
+      </div>
+
+      <!-- Error Message -->
+      <div id="error-box" class="status-box error-box" role="alert" aria-live="assertive" hidden>
+        <span id="error-message"></span>
+      </div>
+
+      <!-- Weather Content -->
+      <div id="weather-container" class="weather-container" hidden>
+        <!-- Current Weather Section -->
+        <section class="card current-weather" aria-label="Current weather">
+          <div class="current-header">
+            <div>
+              <h1 id="city-name" class="city-name">—</h1>
+              <p id="local-time" class="local-time">—</p>
+            </div>
+            <button type="button" id="favorite-btn" class="btn-favorite" aria-pressed="false" aria-label="Add to favorites">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              <span id="favorite-btn-text">Save</span>
+            </button>
+          </div>
+
+          <div class="current-body">
+            <img id="weather-icon" class="weather-icon" src="assets/icons/partly-cloudy-day.svg" alt="" width="80" height="80" />
+            <div class="temperature-info">
+              <p id="temperature" class="temperature">—</p>
+              <p id="weather-description" class="weather-description">—</p>
+              <p id="feels-like" class="feels-like">Feels like —</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Weather Details Section -->
+        <section class="details-section" aria-labelledby="details-heading">
+          <h2 id="details-heading" class="section-title">Weather Details</h2>
+          <div class="details-grid">
+            <div class="card detail-card">
+              <span class="detail-label">Humidity</span>
+              <span id="humidity" class="detail-value">—</span>
+            </div>
+            <div class="card detail-card">
+              <span class="detail-label">Wind Speed</span>
+              <span id="wind-speed" class="detail-value">—</span>
+            </div>
+            <div class="card detail-card">
+              <span class="detail-label">Precipitation</span>
+              <span id="precipitation" class="detail-value">—</span>
+            </div>
+            <div class="card detail-card">
+              <span class="detail-label">Sunrise</span>
+              <span id="sunrise" class="detail-value">—</span>
+            </div>
+            <div class="card detail-card">
+              <span class="detail-label">Sunset</span>
+              <span id="sunset" class="detail-value">—</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5-Day Forecast Section -->
+        <section class="forecast-section" aria-labelledby="forecast-heading">
+          <h2 id="forecast-heading" class="section-title">5-Day Forecast</h2>
+          <div id="forecast-list" class="forecast-grid"></div>
+        </section>
+      </div>
+
+      <!-- Additional Section: Favorites & Recent Searches -->
+      <section class="lists-section" aria-label="Saved and recent cities">
+        <div class="card list-card">
+          <div class="list-header">
+            <h2 class="section-title">Favorite Cities</h2>
+          </div>
+          <div id="favorites-list" class="chip-list">
+            <p class="empty-text">No favorite cities saved yet.</p>
+          </div>
+        </div>
+
+        <div class="card list-card">
+          <div class="list-header">
+            <h2 class="section-title">Recent Searches</h2>
+            <button type="button" id="clear-recent-btn" class="text-btn" hidden>Clear</button>
+          </div>
+          <div id="recent-list" class="chip-list">
+            <p class="empty-text">No recent searches yet.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Made using HTML, CSS and JavaScript.</p>
+      <p>Weather data powered by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
