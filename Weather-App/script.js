@@ -588,9 +588,13 @@ const renderWeather = () => {
   feelsLikeEl.textContent = `Feels like ${formatTemperature(current.apparent_temperature, true)}`;
 
   // Weather details
-  humidityEl.textContent = `${Math.round(current.relative_humidity_2m)}%`;
+  const humidity = current.relative_humidity_2m;
+  humidityEl.textContent =
+    typeof humidity === 'number' && Number.isFinite(humidity) ? `${Math.round(humidity)}%` : '—';
   windSpeedEl.textContent = formatWindSpeed(current.wind_speed_10m);
-  precipitationEl.textContent = `${Number(current.precipitation || 0).toFixed(1)} mm`;
+  const precip = current.precipitation;
+  precipitationEl.textContent =
+    typeof precip === 'number' && Number.isFinite(precip) ? `${precip.toFixed(1)} mm` : '0.0 mm';
   sunriseEl.textContent = formatTimeFromIso(daily.sunrise?.[0]);
   sunsetEl.textContent = formatTimeFromIso(daily.sunset?.[0]);
 
@@ -603,11 +607,12 @@ const renderWeather = () => {
 
   // 5-day forecast cards
   forecastListEl.innerHTML = '';
-  const daysToShow = Math.min(5, daily.time.length);
+  const dailyTimes = Array.isArray(daily.time) ? daily.time : [];
+  const daysToShow = Math.min(5, dailyTimes.length);
 
   for (let i = 0; i < daysToShow; i += 1) {
-    const info = getWeatherInfo(daily.weather_code[i], 1);
-    const { day, date } = formatForecastDay(daily.time[i], i);
+    const info = getWeatherInfo(daily.weather_code?.[i], 1);
+    const { day, date } = formatForecastDay(dailyTimes[i], i);
 
     const card = document.createElement('article');
     card.className = 'card forecast-card';
