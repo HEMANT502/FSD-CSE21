@@ -54,6 +54,7 @@ const themeColorMeta = document.getElementById('theme-color-meta');
 const loadingEl = document.getElementById('loading');
 const errorBox = document.getElementById('error-box');
 const errorMessageEl = document.getElementById('error-message');
+const errorDismissBtn = document.getElementById('error-dismiss-btn');
 const statusAnnouncerEl = document.getElementById('status-announcer');
 const weatherContainer = document.getElementById('weather-container');
 
@@ -927,6 +928,13 @@ const initApp = () => {
     searchClearBtn.addEventListener('click', () => {
       cityInput.value = '';
       updateSearchClearButton();
+      clearError();
+      cityInput.focus();
+    });
+  }
+
+  if (errorDismissBtn) {
+    errorDismissBtn.addEventListener('click', () => {
       clearError();
       cityInput.focus();
     });
