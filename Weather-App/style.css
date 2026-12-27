@@ -804,11 +804,40 @@ a:focus-visible {
     flex-direction: column;
   }
 
+  .current-actions {
+    width: 100%;
+  }
+
+  .current-actions .btn-favorite {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
   .current-body {
     gap: 14px;
   }
 
   .forecast-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (pointer: coarse) {
+  .icon-btn,
+  .unit-btn {
+    min-width: 42px;
+    min-height: 42px;
+  }
+
+  .city-chip-btn,
+  .city-chip-remove {
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+
+  .error-dismiss-btn,
+  .search-clear-btn {
+    min-width: 36px;
+    min-height: 36px;
   }
 }
