@@ -418,6 +418,21 @@ a:focus-visible {
   color: var(--text-muted);
 }
 
+.last-updated {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+
+.current-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
 .btn-favorite {
   display: inline-flex;
   align-items: center;
@@ -432,9 +447,14 @@ a:focus-visible {
   flex-shrink: 0;
 }
 
-.btn-favorite:hover {
+.btn-favorite:hover:not(:disabled) {
   background-color: var(--surface-alt);
   color: var(--text);
+}
+
+.btn-favorite:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 .btn-favorite.is-saved {
