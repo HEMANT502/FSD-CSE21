@@ -36,6 +36,8 @@ const state = {
   activeRequestId: 0,
   activeController: null,
   inFlightKey: null,
+  lastUpdatedAt: null,
+  isLocating: false,
 };
 
 // DOM Elements
@@ -772,22 +774,37 @@ const handleCurrentLocation = () => {
     return;
   }
 
+  if (state.isLocating) {
+    return;
+  }
+
   clearError();
+  const { requestId: geoRequestId } = startNewRequest('geolocation');
+  state.isLocating = true;
   showLoading(true);
 
   navigator.geolocation.getCurrentPosition(
     (position) => {
+      state.isLocating = false;
+      if (geoRequestId !== state.activeRequestId) return;
+
+      state.inFlightKey = null;
       const { latitude, longitude } = position.coords;
       const city = {
         id: createCityKey(latitude, longitude),
         name: 'Current Location',
+        region: '',
         country: `${latitude.toFixed(2)}°, ${longitude.toFixed(2)}°`,
         latitude,
         longitude,
       };
-      loadWeatherByCoords(city, false);
+      loadWeatherByCoords(city, false, true);
     },
     (error) => {
+      state.isLocating = false;
+      if (geoRequestId !== state.activeRequestId) return;
+
+      state.inFlightKey = null;
       showLoading(false);
       if (error.code === error.PERMISSION_DENIED) {
         showError('Location access was denied. Please search for a city manually.');
