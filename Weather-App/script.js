@@ -600,6 +600,13 @@ const renderWeather = () => {
 
     const card = document.createElement('article');
     card.className = 'card forecast-card';
+    card.setAttribute('role', 'listitem');
+    const maxText = formatTemperature(daily.temperature_2m_max?.[i], false);
+    const minText = formatTemperature(daily.temperature_2m_min?.[i], false);
+    card.setAttribute(
+      'aria-label',
+      `${day}, ${date}: ${info.label}, high ${maxText}, low ${minText}`
+    );
 
     const dayEl = document.createElement('p');
     dayEl.className = 'forecast-day';
@@ -616,19 +623,23 @@ const renderWeather = () => {
     iconEl.width = 44;
     iconEl.height = 44;
 
+    const conditionEl = document.createElement('p');
+    conditionEl.className = 'forecast-condition';
+    conditionEl.textContent = info.label;
+
     const tempsEl = document.createElement('div');
     tempsEl.className = 'forecast-temps';
 
     const maxEl = document.createElement('span');
     maxEl.className = 'forecast-max';
-    maxEl.textContent = formatTemperature(daily.temperature_2m_max[i], false);
+    maxEl.textContent = maxText;
 
     const minEl = document.createElement('span');
     minEl.className = 'forecast-min';
-    minEl.textContent = formatTemperature(daily.temperature_2m_min[i], false);
+    minEl.textContent = minText;
 
     tempsEl.append(maxEl, minEl);
-    card.append(dayEl, dateEl, iconEl, tempsEl);
+    card.append(dayEl, dateEl, iconEl, conditionEl, tempsEl);
     forecastListEl.appendChild(card);
   }
 
