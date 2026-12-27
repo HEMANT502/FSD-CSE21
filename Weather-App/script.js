@@ -54,6 +54,7 @@ const themeColorMeta = document.getElementById('theme-color-meta');
 const loadingEl = document.getElementById('loading');
 const errorBox = document.getElementById('error-box');
 const errorMessageEl = document.getElementById('error-message');
+const statusAnnouncerEl = document.getElementById('status-announcer');
 const weatherContainer = document.getElementById('weather-container');
 
 const cityNameEl = document.getElementById('city-name');
@@ -308,6 +309,15 @@ const showError = (message) => {
 const clearError = () => {
   errorMessageEl.textContent = '';
   errorBox.hidden = true;
+};
+
+const announceStatus = (message) => {
+  if (!statusAnnouncerEl) return;
+  statusAnnouncerEl.textContent = '';
+  // Force screen readers to re-announce identical consecutive updates
+  window.setTimeout(() => {
+    statusAnnouncerEl.textContent = message;
+  }, 20);
 };
 
 /**
@@ -656,8 +666,10 @@ const toggleFavoriteCity = () => {
   const exists = state.favorites.some((fav) => fav.id === city.id);
   if (exists) {
     state.favorites = state.favorites.filter((fav) => fav.id !== city.id);
+    announceStatus(`Removed ${city.name} from favorites.`);
   } else {
     state.favorites = [city, ...state.favorites];
+    announceStatus(`Saved ${city.name} to favorites.`);
   }
 
   writeStorage(STORAGE_KEYS.favorites, state.favorites);
@@ -726,6 +738,7 @@ const clearRecentSearches = () => {
   state.recentSearches = [];
   writeStorage(STORAGE_KEYS.recent, []);
   renderRecentSearches();
+  announceStatus('Recent searches cleared.');
 };
 
 const renderRecentSearches = () => {
@@ -798,6 +811,7 @@ const applyUnit = (unit) => {
 
   if (state.weatherData) {
     renderWeather();
+    announceStatus(`Temperature unit changed to ${state.unit === 'F' ? 'Fahrenheit' : 'Celsius'}.`);
   }
 };
 
