@@ -269,6 +269,21 @@ const createCityKey = (latitude, longitude) =>
   `${Number(latitude).toFixed(3)}_${Number(longitude).toFixed(3)}`;
 
 /**
+ * Formats a city label cleanly with optional state/region and country.
+ */
+const formatCityLabel = (city, includeRegion = true) => {
+  if (!city) return '—';
+  const parts = [city.name];
+  if (includeRegion && city.region && city.region !== city.name) {
+    parts.push(city.region);
+  }
+  if (city.country && city.country !== city.region) {
+    parts.push(city.country);
+  }
+  return parts.join(', ');
+};
+
+/**
  * UI State Helpers (Loading & Error display).
  */
 const showLoading = (isLoading) => {
@@ -358,6 +373,7 @@ const geocodeCity = async (cityQuery, signal) => {
   return {
     id: createCityKey(place.latitude, place.longitude),
     name: place.name,
+    region: place.admin1 || '',
     country: place.country || '',
     latitude: place.latitude,
     longitude: place.longitude,
@@ -509,8 +525,7 @@ const renderWeather = () => {
   const currentInfo = getWeatherInfo(current.weather_code, current.is_day);
 
   // Current weather section
-  const locationLabel = city.country ? `${city.name}, ${city.country}` : city.name;
-  cityNameEl.textContent = locationLabel;
+  cityNameEl.textContent = formatCityLabel(city, true);
   localTimeEl.textContent = formatLocalDateTime(timezone);
   weatherIconEl.src = currentInfo.iconPath;
   weatherIconEl.alt = currentInfo.label;
