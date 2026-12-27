@@ -433,13 +433,33 @@ const startNewRequest = (requestKey) => {
 };
 
 /**
+ * Normalizes and validates a city query string before calling the geocoding API.
+ */
+const normalizeCityQuery = (rawQuery) => {
+  if (typeof rawQuery !== 'string') return '';
+  return rawQuery.replace(/\s+/g, ' ').trim();
+};
+
+/**
  * Loads weather for a city name (Geocoding -> Weather API).
  */
 const loadWeatherByCityName = async (rawQuery) => {
-  const query = rawQuery.trim();
+  const query = normalizeCityQuery(rawQuery);
 
   if (!query) {
     showError('Please enter a city name to search.');
+    cityInput.focus();
+    return;
+  }
+
+  if (query.length < 2) {
+    showError('Please enter at least 2 characters for the city name.');
+    cityInput.focus();
+    return;
+  }
+
+  if (query.length > MAX_QUERY_LENGTH) {
+    showError(`City name must be ${MAX_QUERY_LENGTH} characters or fewer.`);
     cityInput.focus();
     return;
   }
