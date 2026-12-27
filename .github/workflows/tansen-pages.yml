@@ -1,4 +1,4 @@
-name: Deploy TANSEN to GitHub Pages
+name: Deploy FSD-CSE21 Pages (Weather App + TANSEN)
 
 on:
   push:
@@ -17,9 +17,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: TANSEN
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -34,21 +31,39 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Install dependencies
+      - name: Verify Weather App
+        run: |
+          node --check Weather-App/script.js
+          node --test Weather-App/tests/weather.test.mjs
+
+      - name: Install TANSEN dependencies
+        working-directory: TANSEN
         run: npm ci
 
-      - name: Run unit tests
+      - name: Run TANSEN unit tests
+        working-directory: TANSEN
         run: npm test
 
-      - name: Build production bundle
+      - name: Build TANSEN production bundle
+        working-directory: TANSEN
         run: npm run build
         env:
-          VITE_BASE_PATH: /FSD-CSE21/
+          VITE_BASE_PATH: /FSD-CSE21/TANSEN/
 
-      - name: Upload Pages artifact
+      - name: Assemble combined Pages artifact
+        run: |
+          rm -rf _site
+          mkdir -p _site/Weather-App _site/TANSEN
+          cp index.html _site/index.html
+          touch _site/.nojekyll
+          cp Weather-App/index.html Weather-App/style.css Weather-App/script.js _site/Weather-App/
+          cp -r Weather-App/assets _site/Weather-App/assets
+          cp -r TANSEN/dist/. _site/TANSEN/
+
+      - name: Upload combined Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: TANSEN/dist
+          path: _site
 
   deploy:
     environment:

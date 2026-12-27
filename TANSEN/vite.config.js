@@ -6,10 +6,10 @@ import react from '@vitejs/plugin-react';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(({ command }) => {
-  // Use /FSD-CSE21/ for production builds (overrideable via VITE_BASE_PATH) and / for local dev
+  // Use /FSD-CSE21/TANSEN/ for production builds (overrideable via VITE_BASE_PATH) and / for local dev
   const base =
     command === 'build'
-      ? process.env.VITE_BASE_PATH || '/FSD-CSE21/'
+      ? process.env.VITE_BASE_PATH || '/FSD-CSE21/TANSEN/'
       : process.env.VITE_BASE_PATH || '/';
 
   return {
