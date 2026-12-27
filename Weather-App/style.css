@@ -367,7 +367,33 @@ a:focus-visible {
   background-color: var(--danger-bg);
   border: 1px solid var(--danger-border);
   color: var(--danger-text);
-  justify-content: flex-start;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.error-message-text {
+  flex: 1;
+}
+
+.error-dismiss-btn {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--danger-text);
+  font-size: 1.15rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.error-dismiss-btn:hover {
+  border-color: var(--danger-border);
+  background-color: rgba(185, 28, 28, 0.12);
 }
 
 .spinner {
