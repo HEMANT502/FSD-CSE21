@@ -11,11 +11,12 @@ A simple, clean, and responsive Weather Application built with **HTML5**, **CSS3
 
 ## Features
 
-- Search weather by city name with input validation.
-- Current location weather using the Browser Geolocation API.
+- Search weather by city name with whitespace normalization, length validation, quick clear button, and `Escape` key support.
+- Current location weather using the Browser Geolocation API with race-condition guards and explicit denied/unavailable/timeout errors.
 - Current weather card showing:
-  - City name and country
-  - Local date and time (in the city's timezone)
+  - City name, optional state/region, and country
+  - Local date and time (in the city's timezone) plus last-updated timestamp and IANA timezone
+  - Manual **Refresh** button to re-fetch live data cleanly
   - Dynamic day/night weather icon based on WMO weather codes and `is_day`
   - Current temperature and feels-like temperature
   - Weather condition description
@@ -24,13 +25,14 @@ A simple, clean, and responsive Weather Application built with **HTML5**, **CSS3
   - Wind speed (`km/h` or `mph`)
   - Precipitation (`mm`)
   - Sunrise and Sunset times
-- 5-day weather forecast with day name, date, weather icon, maximum temperature, and minimum temperature.
+- 5-day weather forecast with day name, date, weather icon, condition label, maximum/minimum temperatures, and accessible card summaries.
 - Temperature unit toggle (`°C` / `°F`) saved in `localStorage`.
-- Dark mode and Light mode toggle saved in `localStorage`.
-- Save and remove **Favorite Cities** using `localStorage`.
-- View and clear **Recent Searches** (up to 5 unique cities) using `localStorage`.
-- Loading spinner and clear error messages for empty queries, unknown cities, API errors, timeouts, and offline failures.
-- Request cancellation and sequence checks so older API responses cannot overwrite newer searches.
+- Dark mode and Light mode toggle with system `prefers-color-scheme` fallback, dynamic `theme-color` meta sync, and `localStorage` persistence.
+- Save and remove **Favorite Cities** using validated `localStorage` persistence (active city highlighted).
+- View and clear **Recent Searches** (up to 5 unique cities) using validated `localStorage` persistence.
+- Loading spinner, dismissible error banner, and clear messages for empty/short queries, unknown cities, API errors, timeouts, and offline failures.
+- Request cancellation and sequence checks so older API responses or delayed geolocation callbacks cannot overwrite newer searches.
+- Accessibility features: skip link, `role="search"`, live screen reader announcements (`#status-announcer`), `aria-current="true"` on active chips, `prefers-reduced-motion` support, and comfortable coarse-pointer touch targets.
 - Safe DOM rendering using `textContent` and `createElement` to prevent unsafe HTML injection.
 - Fully responsive design for desktop, laptop, tablet, and mobile devices.
 
@@ -58,11 +60,13 @@ Both APIs are provided for free by [Open-Meteo](https://open-meteo.com/en/docs) 
 ## Folder Structure
 
 ```text
-Weather-App/
+FSD-CSE21/Weather-App/
 ├── index.html
 ├── style.css
 ├── script.js
 ├── README.md
+├── tests/
+│   └── weather.test.mjs
 └── assets/
     └── icons/
         ├── clear-day.svg
