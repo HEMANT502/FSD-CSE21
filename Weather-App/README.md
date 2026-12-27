@@ -144,11 +144,16 @@ Add screenshots of your running application here:
 
 ## Deployment Instructions (GitHub Pages)
 
-1. Push this project folder to a new public repository on **GitHub**.
-2. Open the repository on GitHub and go to **Settings → Pages**.
-3. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
-4. Select the **`main`** branch and **`/ (root)`** folder, then click **Save**.
-5. Wait a minute for GitHub Pages to build, then open the published HTTPS URL (which also supports browser geolocation).
+- **Option A — Inside `FSD-CSE21` repository:**
+  1. Push your commits on `main` to GitHub.
+  2. Open repository **Settings → Pages**.
+  3. Under **Build and deployment**, set **Source** to **Deploy from a branch**, select **`main`** and **`/ (root)`**, then click **Save**.
+  4. Once deployed, access the app at `https://<username>.github.io/FSD-CSE21/Weather-App/`.
+
+- **Option B — Standalone repository:**
+  1. Push the contents of `Weather-App/` to a dedicated public repository.
+  2. Enable **GitHub Pages** from the **`main`** branch **`/ (root)`** folder.
+  3. Open the published HTTPS URL (which also enables browser geolocation).
 
 ## Limitations
 
