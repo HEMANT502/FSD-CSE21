@@ -492,6 +492,7 @@ const loadWeatherByCityName = async (rawQuery) => {
 
     state.currentCity = city;
     state.weatherData = weather;
+    state.lastUpdatedAt = new Date();
     addRecentSearch(city);
     renderWeather();
     renderFavorites();
@@ -526,6 +527,7 @@ const loadWeatherByCoords = async (city, saveToRecent = false, force = false) =>
 
     state.currentCity = city;
     state.weatherData = weather;
+    state.lastUpdatedAt = new Date();
     if (saveToRecent) {
       addRecentSearch(city);
     }
@@ -556,6 +558,16 @@ const renderWeather = () => {
   // Current weather section
   cityNameEl.textContent = formatCityLabel(city, true);
   localTimeEl.textContent = formatLocalDateTime(timezone);
+  if (lastUpdatedEl && state.lastUpdatedAt) {
+    const updatedTime = new Intl.DateTimeFormat('en-US', {
+      hour: 'numeric',
+      minute: '2-digit',
+    }).format(state.lastUpdatedAt);
+    lastUpdatedEl.textContent = timezone
+      ? `Updated ${updatedTime} · ${timezone}`
+      : `Updated ${updatedTime}`;
+    lastUpdatedEl.hidden = false;
+  }
   weatherIconEl.src = currentInfo.iconPath;
   weatherIconEl.alt = currentInfo.label;
   temperatureEl.textContent = formatTemperature(current.temperature_2m, true);
