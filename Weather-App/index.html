@@ -96,6 +96,9 @@
         <button type="button" id="error-dismiss-btn" class="error-dismiss-btn" aria-label="Dismiss error message">×</button>
       </div>
 
+      <!-- Screen Reader Status Announcements -->
+      <div id="status-announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
       <!-- Weather Content -->
       <div id="weather-container" class="weather-container" hidden>
         <!-- Current Weather Section -->
@@ -104,6 +107,7 @@
             <div>
               <h1 id="city-name" class="city-name">—</h1>
               <p id="local-time" class="local-time">—</p>
+              <p id="last-updated" class="last-updated" hidden></p>
             </div>
             <div class="current-actions">
               <button type="button" id="refresh-btn" class="btn-favorite" aria-label="Refresh current weather" title="Refresh weather">
@@ -162,7 +166,7 @@
         <!-- 5-Day Forecast Section -->
         <section class="forecast-section" aria-labelledby="forecast-heading">
           <h2 id="forecast-heading" class="section-title">5-Day Forecast</h2>
-          <div id="forecast-list" class="forecast-grid"></div>
+          <div id="forecast-list" class="forecast-grid" role="list" aria-label="5-day weather forecast"></div>
         </section>
       </div>
 
@@ -172,7 +176,7 @@
           <div class="list-header">
             <h2 class="section-title">Favorite Cities</h2>
           </div>
-          <div id="favorites-list" class="chip-list">
+          <div id="favorites-list" class="chip-list" role="list" aria-label="Favorite cities">
             <p class="empty-text">No favorite cities saved yet.</p>
           </div>
         </div>
@@ -182,7 +186,7 @@
             <h2 class="section-title">Recent Searches</h2>
             <button type="button" id="clear-recent-btn" class="text-btn" hidden>Clear</button>
           </div>
-          <div id="recent-list" class="chip-list">
+          <div id="recent-list" class="chip-list" role="list" aria-label="Recent searches">
             <p class="empty-text">No recent searches yet.</p>
           </div>
         </div>
