@@ -98,6 +98,29 @@ FSD-CSE21/Weather-App/
 
    *(Note: Some browsers restrict the Geolocation API to `https://` or `http://localhost`.)*
 
+## Local Verification & Testing
+
+Run the syntax check and automated verification suite (requires Node.js 20+, no extra dependencies):
+
+```bash
+cd Weather-App
+node --check script.js
+node --test tests/weather.test.mjs
+```
+
+The test suite verifies:
+- All 12 SVG icons exist and contain valid `<svg>` markup.
+- Every icon referenced in `WEATHER_CODES` exists on disk.
+- Every `document.getElementById(...)` call in `script.js` matches an element in `index.html`.
+- CSS braces are balanced.
+- Unit conversion, weather code day/night mapping, time/date formatting guards, query normalization, city label formatting, `localStorage` sanitization, and null-safe DOM rendering.
+
+## Troubleshooting
+
+- **Geolocation blocked:** Open the app via `http://localhost:8000` or HTTPS instead of a `file://` URL, or search by city name manually.
+- **No weather loaded:** Confirm internet connectivity and verify Open-Meteo endpoints are reachable.
+- **Stale preferences:** Clear site `localStorage` entries prefixed with `weatherApp_` in browser DevTools to reset saved defaults.
+
 ## How the Application Works
 
 1. On startup, `initApp()` restores the saved theme, temperature unit, favorite cities, and recent searches from `localStorage`. It then loads the most recent city, first favorite city, or **London** by default.
