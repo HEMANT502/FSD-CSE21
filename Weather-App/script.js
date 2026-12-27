@@ -183,14 +183,14 @@ const sanitizeCityList = (rawList, maxItems = Infinity) => {
 const celsiusToFahrenheit = (celsius) => (celsius * 9) / 5 + 32;
 
 const formatTemperature = (celsius, includeUnit = true) => {
-  if (typeof celsius !== 'number' || Number.isNaN(celsius)) return '—';
+  if (typeof celsius !== 'number' || !Number.isFinite(celsius)) return '—';
   const value = state.unit === 'F' ? celsiusToFahrenheit(celsius) : celsius;
   const rounded = Math.round(value);
   return includeUnit ? `${rounded}°${state.unit}` : `${rounded}°`;
 };
 
 const formatWindSpeed = (kmh) => {
-  if (typeof kmh !== 'number' || Number.isNaN(kmh)) return '—';
+  if (typeof kmh !== 'number' || !Number.isFinite(kmh) || kmh < 0) return '—';
   if (state.unit === 'F') {
     return `${(kmh * 0.621371).toFixed(1)} mph`;
   }
@@ -198,14 +198,25 @@ const formatWindSpeed = (kmh) => {
 };
 
 const formatTimeFromIso = (isoString) => {
-  if (!isoString || !isoString.includes('T')) return '—';
+  if (typeof isoString !== 'string' || !isoString.includes('T')) return '—';
   const timePart = isoString.split('T')[1];
   const [hourStr, minuteStr] = timePart.split(':');
   const hour = Number(hourStr);
-  if (Number.isNaN(hour)) return '—';
+  const minute = Number(minuteStr);
+  if (
+    !Number.isInteger(hour) ||
+    !Number.isInteger(minute) ||
+    hour < 0 ||
+    hour > 23 ||
+    minute < 0 ||
+    minute > 59
+  ) {
+    return '—';
+  }
   const period = hour >= 12 ? 'PM' : 'AM';
   const hour12 = hour % 12 || 12;
-  return `${hour12}:${minuteStr} ${period}`;
+  const paddedMinute = String(minute).padStart(2, '0');
+  return `${hour12}:${paddedMinute} ${period}`;
 };
 
 const formatLocalDateTime = (timezone) => {
@@ -224,8 +235,16 @@ const formatLocalDateTime = (timezone) => {
 };
 
 const formatForecastDay = (dateString, index) => {
+  if (typeof dateString !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
+    return { day: `Day ${index + 1}`, date: '—' };
+  }
+
   const parts = dateString.split('-').map(Number);
   const date = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+  if (Number.isNaN(date.getTime())) {
+    return { day: `Day ${index + 1}`, date: '—' };
+  }
+
   const formattedDate = new Intl.DateTimeFormat('en-US', {
     month: 'short',
     day: 'numeric',
