@@ -46,6 +46,7 @@ const locationBtn = document.getElementById('location-btn');
 const unitCBtn = document.getElementById('unit-c');
 const unitFBtn = document.getElementById('unit-f');
 const themeToggleBtn = document.getElementById('theme-toggle');
+const themeColorMeta = document.getElementById('theme-color-meta');
 
 const loadingEl = document.getElementById('loading');
 const errorBox = document.getElementById('error-box');
@@ -664,14 +665,28 @@ const renderRecentSearches = () => {
 /**
  * Theme & Temperature Unit Controls.
  */
-const applyTheme = (theme) => {
+const getInitialTheme = () => {
+  const saved = readStorage(STORAGE_KEYS.theme, null);
+  if (saved === 'dark' || saved === 'light') return saved;
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    return 'dark';
+  }
+  return 'light';
+};
+
+const applyTheme = (theme, persist = true) => {
   state.theme = theme === 'dark' ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', state.theme);
+  if (themeColorMeta) {
+    themeColorMeta.setAttribute('content', THEME_COLORS[state.theme]);
+  }
   themeToggleBtn.setAttribute(
     'aria-label',
     state.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
   );
-  writeStorage(STORAGE_KEYS.theme, state.theme);
+  if (persist) {
+    writeStorage(STORAGE_KEYS.theme, state.theme);
+  }
 };
 
 const applyUnit = (unit) => {
@@ -731,7 +746,8 @@ const handleCurrentLocation = () => {
  */
 const initApp = () => {
   // Load saved preferences and validate persisted city lists
-  const savedTheme = readStorage(STORAGE_KEYS.theme, 'light');
+  const hasSavedTheme = readStorage(STORAGE_KEYS.theme, null);
+  const initialTheme = getInitialTheme();
   const savedUnit = readStorage(STORAGE_KEYS.unit, 'C');
   state.favorites = sanitizeCityList(readStorage(STORAGE_KEYS.favorites, []));
   state.recentSearches = sanitizeCityList(
@@ -739,7 +755,7 @@ const initApp = () => {
     MAX_RECENT_SEARCHES
   );
 
-  applyTheme(savedTheme);
+  applyTheme(initialTheme, hasSavedTheme === 'dark' || hasSavedTheme === 'light');
   applyUnit(savedUnit);
   renderFavorites();
   renderRecentSearches();
