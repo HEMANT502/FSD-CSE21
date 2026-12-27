@@ -1,0 +1,80 @@
+{
+  "startedAt": "2026-12-27T09:37:00.034Z",
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+    "Permissions policy violation: unload is not allowed in this document.",
+    "Permissions policy violation: encrypted-media is not allowed in this document.",
+    "Permissions policy violation: encrypted-media is not allowed in this document.",
+    "Permissions policy violation: encrypted-media is not allowed in this document."
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "tests": {
+    "E2E-01": {
+      "status": "PASS",
+      "details": "Dashboard rendered cleanly; viteOverlay=0; overflow=false; initial mode=Demo.",
+      "screenshot": "e2e-01-dashboard-desktop.png"
+    },
+    "E2E-02": {
+      "status": "PASS",
+      "details": "All 7 routes rendered cleanly and direct HashRouter reload preserved /#/discover.",
+      "screenshot": "e2e-02-about.png"
+    },
+    "E2E-03": {
+      "status": "PASS",
+      "details": "Live Open-Meteo Mumbai fetch OK, debounced Tokyo city search OK, Demo fallback cleanly cleared city label.",
+      "screenshot": "e2e-03-weather-live.png"
+    },
+    "E2E-04": {
+      "status": "PASS",
+      "details": "Recommendations dynamically updated on Energetic->Focus; reasons matched mood; unique mix (6 cards).",
+      "screenshot": null
+    },
+    "E2E-05": {
+      "status": "PASS",
+      "details": "YouTube iframe rendered (count=1); MiniPlayer visible after minimize.",
+      "screenshot": "e2e-05-youtube-embed.png"
+    },
+    "E2E-06": {
+      "status": "PASS",
+      "details": "Spotify official embed iframe loaded cleanly; YouTube removed; Escape minimized; no fake controls in MiniPlayer.",
+      "screenshot": "e2e-06-spotify-embed.png"
+    },
+    "E2E-07": {
+      "status": "PASS",
+      "details": "SoundCloud official widget iframe rendered cleanly (count=1).",
+      "screenshot": "e2e-07-soundcloud-embed.png"
+    },
+    "E2E-08": {
+      "status": "PASS",
+      "details": "Single active player strictly enforced across YT->SP->SC; Close destroyed iframe & hid MiniPlayer.",
+      "screenshot": null
+    },
+    "E2E-09": {
+      "status": "PASS",
+      "details": "Favs=2, playlist CRUD + reload persisted, remove OK, delete cancel OK, unconfigured slots disabled (22).",
+      "screenshot": "e2e-09-playlists.png"
+    },
+    "E2E-10": {
+      "status": "PASS",
+      "details": "History cleanly separates Selections vs Verified Plays; 3 Recharts SVGs rendered; filter pills worked.",
+      "screenshot": "e2e-10-history-analytics.png"
+    },
+    "E2E-11": {
+      "status": "PASS",
+      "details": "All 6 themes switched (Rainy=rainy, Sunny=sunny, Cloudy=cloudy, Thunderstorm=thunderstorm, Cold=cold, Clear Night=clear_night); reduced motion applied data-motion=reduced.",
+      "screenshot": "e2e-11-theme-clear-night.png"
+    },
+    "E2E-12": {
+      "status": "PASS",
+      "details": "Theme switch OK, JSON export valid, invalid JSON rejected safely, clear confirm Cancel preserved history.",
+      "screenshot": "e2e-12-settings.png"
+    },
+    "E2E-13": {
+      "status": "PASS",
+      "details": "Zero horizontal overflow across Desktop(1440), Laptop(1280), Tablet(768), and Mobile(390) on 5 key pages; mobile nav visible.",
+      "screenshot": "e2e-13-mobile-dashboard.png"
+    }
+  },
+  "finishedAt": "2026-12-27T09:37:39.916Z"
+}
