@@ -41,6 +41,7 @@ const state = {
 // DOM Elements
 const searchForm = document.getElementById('search-form');
 const cityInput = document.getElementById('city-input');
+const searchClearBtn = document.getElementById('search-clear-btn');
 const searchBtn = document.getElementById('search-btn');
 const locationBtn = document.getElementById('location-btn');
 const unitCBtn = document.getElementById('unit-c');
@@ -795,6 +796,11 @@ const handleCurrentLocation = () => {
   );
 };
 
+const updateSearchClearButton = () => {
+  if (!searchClearBtn) return;
+  searchClearBtn.hidden = cityInput.value.length === 0;
+};
+
 /**
  * Event Listeners & Initialization.
  */
@@ -819,6 +825,35 @@ const initApp = () => {
     event.preventDefault();
     loadWeatherByCityName(cityInput.value);
   });
+
+  // Search input clear toggle, Escape shortcut, and stale error reset
+  cityInput.addEventListener('input', () => {
+    updateSearchClearButton();
+    if (!errorBox.hidden) {
+      clearError();
+    }
+  });
+
+  cityInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      if (cityInput.value) {
+        cityInput.value = '';
+        updateSearchClearButton();
+      }
+      clearError();
+    }
+  });
+
+  if (searchClearBtn) {
+    searchClearBtn.addEventListener('click', () => {
+      cityInput.value = '';
+      updateSearchClearButton();
+      clearError();
+      cityInput.focus();
+    });
+  }
+
+  updateSearchClearButton();
 
   // Geolocation button
   locationBtn.addEventListener('click', handleCurrentLocation);
