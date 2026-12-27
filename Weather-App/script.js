@@ -431,6 +431,7 @@ const startNewRequest = (requestKey) => {
   if (state.activeController) {
     state.activeController.abort();
   }
+  state.isLocating = false;
   state.activeRequestId += 1;
   state.activeController = new AbortController();
   state.inFlightKey = requestKey;
@@ -789,7 +790,12 @@ const handleCurrentLocation = () => {
       if (geoRequestId !== state.activeRequestId) return;
 
       state.inFlightKey = null;
-      const { latitude, longitude } = position.coords;
+      const { latitude, longitude } = position.coords || {};
+      if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+        showLoading(false);
+        showError('Received invalid coordinates from your browser. Please search manually.');
+        return;
+      }
       const city = {
         id: createCityKey(latitude, longitude),
         name: 'Current Location',
@@ -808,6 +814,8 @@ const handleCurrentLocation = () => {
       showLoading(false);
       if (error.code === error.PERMISSION_DENIED) {
         showError('Location access was denied. Please search for a city manually.');
+      } else if (error.code === error.POSITION_UNAVAILABLE) {
+        showError('Your location is currently unavailable. Please search for a city manually.');
       } else if (error.code === error.TIMEOUT) {
         showError('Location request timed out. Please try again.');
       } else {
