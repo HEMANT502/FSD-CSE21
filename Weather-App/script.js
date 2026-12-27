@@ -496,6 +496,7 @@ const loadWeatherByCityName = async (rawQuery) => {
     addRecentSearch(city);
     renderWeather();
     renderFavorites();
+    renderRecentSearches();
   } catch (error) {
     if (error.name === 'AbortError' || requestId !== state.activeRequestId) return;
     showError(error.message || 'Something went wrong while fetching weather data.');
@@ -533,6 +534,7 @@ const loadWeatherByCoords = async (city, saveToRecent = false, force = false) =>
     }
     renderWeather();
     renderFavorites();
+    renderRecentSearches();
   } catch (error) {
     if (error.name === 'AbortError' || requestId !== state.activeRequestId) return;
     showError(error.message || 'Unable to load weather for this location.');
@@ -673,13 +675,18 @@ const renderFavorites = () => {
   }
 
   state.favorites.forEach((city) => {
+    const isActive = Boolean(state.currentCity && state.currentCity.id === city.id);
     const chip = document.createElement('div');
-    chip.className = 'city-chip';
+    chip.className = isActive ? 'city-chip is-active' : 'city-chip';
+    chip.setAttribute('role', 'listitem');
 
     const selectBtn = document.createElement('button');
     selectBtn.type = 'button';
     selectBtn.className = 'city-chip-btn';
-    selectBtn.textContent = city.country ? `${city.name}, ${city.country}` : city.name;
+    selectBtn.textContent = formatCityLabel(city, false);
+    if (isActive) {
+      selectBtn.setAttribute('aria-current', 'true');
+    }
     selectBtn.addEventListener('click', () => loadWeatherByCoords(city, false));
 
     const removeBtn = document.createElement('button');
@@ -723,13 +730,18 @@ const renderRecentSearches = () => {
   }
 
   state.recentSearches.forEach((city) => {
+    const isActive = Boolean(state.currentCity && state.currentCity.id === city.id);
     const chip = document.createElement('div');
-    chip.className = 'city-chip';
+    chip.className = isActive ? 'city-chip is-active' : 'city-chip';
+    chip.setAttribute('role', 'listitem');
 
     const selectBtn = document.createElement('button');
     selectBtn.type = 'button';
     selectBtn.className = 'city-chip-btn';
-    selectBtn.textContent = city.country ? `${city.name}, ${city.country}` : city.name;
+    selectBtn.textContent = formatCityLabel(city, false);
+    if (isActive) {
+      selectBtn.setAttribute('aria-current', 'true');
+    }
     selectBtn.addEventListener('click', () => loadWeatherByCoords(city, true));
 
     chip.appendChild(selectBtn);
