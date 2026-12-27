@@ -1,0 +1,83 @@
+/* TANSEN Design System Tokens */
+:root {
+  /* Core Surfaces */
+  --bg-deep: #060a14;
+  --bg-base: #090f1f;
+  --bg-elevated: #0f172a;
+  --bg-glass: rgba(15, 23, 42, 0.58);
+  --bg-glass-strong: rgba(12, 19, 36, 0.82);
+  --bg-glass-soft: rgba(255, 255, 255, 0.035);
+  --bg-hover: rgba(148, 163, 184, 0.09);
+
+  /* Borders */
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.24);
+  --border-accent: rgba(129, 140, 248, 0.42);
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --text-inverse: #060a14;
+
+  /* Brand & Dynamic Atmosphere Accents */
+  --accent-primary: #818cf8;
+  --accent-secondary: #38bdf8;
+  --accent-tertiary: #a78bfa;
+  --accent-glow: rgba(99, 102, 241, 0.26);
+  --atmosphere-1: rgba(56, 189, 248, 0.16);
+  --atmosphere-2: rgba(139, 92, 246, 0.16);
+  --atmosphere-3: rgba(15, 23, 42, 0.92);
+
+  /* Semantic Colors */
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+  --color-info: #38bdf8;
+
+  /* Platform Badges */
+  --platform-youtube: #ff4d4f;
+  --platform-spotify: #1ed760;
+  --platform-soundcloud: #ff6a00;
+
+  /* Spacing & Sizing */
+  --sidebar-width: 248px;
+  --topbar-height: 70px;
+  --miniplayer-height: 78px;
+  --mobile-nav-height: 64px;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 12px 36px rgba(2, 6, 23, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-elevated: 0 24px 60px rgba(2, 6, 23, 0.62);
+  --shadow-glow: 0 0 32px var(--accent-glow);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-med: 280ms;
+  --duration-slow: 520ms;
+}
+
+/* Light-dim optional theme override (kept atmospheric & comfortable) */
+[data-ui-theme='midnight'] {
+  --bg-deep: #03050a;
+  --bg-base: #050914;
+  --bg-glass: rgba(9, 14, 28, 0.72);
+}
+
+[data-ui-theme='dusk'] {
+  --bg-deep: #0c0a1d;
+  --bg-base: #120f29;
+  --bg-elevated: #191538;
+  --bg-glass: rgba(25, 21, 56, 0.6);
+}
