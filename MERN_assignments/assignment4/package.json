@@ -1,0 +1,12 @@
+{
+  "name": "assignment4-notes-portal-backend",
+  "version": "1.0.0",
+  "description": "Assignment 4 Backend: Express server for downloading PDF notes safely",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
