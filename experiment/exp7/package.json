@@ -1,0 +1,12 @@
+{
+  "name": "exp7-rest-api-in-memory",
+  "version": "1.0.0",
+  "description": "Experiment 7: REST API with GET, POST, PUT, DELETE using Express.js and an in-memory array",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
