@@ -1,0 +1,12 @@
+{
+  "name": "exp8-express-html-server",
+  "version": "1.0.0",
+  "description": "Experiment 8: Express.js server serving separate HTML files using the fs module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
